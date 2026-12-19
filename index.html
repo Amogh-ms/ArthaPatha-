@@ -21,8 +21,15 @@
       href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <script>
+      try {
+        if (localStorage.getItem('arthapatha_theme_v1') === 'dark') {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (e) {}
+    </script>
   </head>
-  <body class="bg-[#F8F9FA] text-[#0F172A] antialiased selection:bg-[#0F5132]/15 selection:text-[#0F5132]">
+  <body class="bg-[#EBF4FC] text-[#0F172A] dark:bg-[#0B1220] dark:text-[#F1F5F9] antialiased selection:bg-[#0F5132]/15 selection:text-[#0F5132] dark:selection:bg-emerald-500/25 dark:selection:text-emerald-200 transition-colors">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

@@ -47,10 +47,10 @@ export const BilingualText: React.FC<BilingualTextProps> = ({
         <span lang="en" className={enClassName}>
           {text.en}
         </span>
-        <span aria-hidden="true" className="mx-1.5 text-slate-400">
+        <span aria-hidden="true" className="mx-1.5 text-slate-400 dark:text-slate-500">
           ·
         </span>
-        <span lang="kn" className={`leading-[1.8] ${knClassName || 'text-slate-600'}`}>
+        <span lang="kn" className={`leading-[1.8] ${knClassName || 'text-slate-600 dark:text-slate-300'}`}>
           {text.kn}
         </span>
       </Tag>
@@ -64,7 +64,7 @@ export const BilingualText: React.FC<BilingualTextProps> = ({
       </span>
       <span
         lang="kn"
-        className={`leading-[1.8] text-[0.94em] font-normal ${knClassName || 'text-slate-600'}`}
+        className={`leading-[1.8] text-[0.94em] font-normal ${knClassName || 'text-slate-600 dark:text-slate-300'}`}
       >
         {text.kn}
       </span>

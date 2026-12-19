@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Fraunces", "Noto Sans Kannada", Georgia, serif;
@@ -6,24 +7,52 @@
   --font-kannada: "Noto Sans Kannada", "Plus Jakarta Sans", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-canvas: #F8F9FA;
-  --color-surface: #FFFFFF;
-  --color-ink: #0F172A;
-  --color-ink-muted: #475569;
-  --color-hairline: #E2E8F0;
-  --color-accent: #0F5132;
-  --color-accent-hover: #0B3E26;
+  --color-canvas: var(--theme-canvas);
+  --color-surface: var(--theme-surface);
+  --color-surface-muted: var(--theme-surface-muted);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-hairline: var(--theme-hairline);
+  --color-accent: var(--theme-accent);
+  --color-accent-hover: var(--theme-accent-hover);
   --color-chart-blue: #1E40AF;
   --color-risk-amber: #B45309;
   --color-loss-red: #991B1B;
+}
+
+:root {
+  --theme-canvas: #EBF4FC;
+  --theme-surface: #FFFFFF;
+  --theme-surface-muted: #F2F7FD;
+  --theme-ink: #0F172A;
+  --theme-ink-muted: #475569;
+  --theme-hairline: #CFE0F0;
+  --theme-accent: #0F5132;
+  --theme-accent-hover: #0B3E26;
+  --theme-focus: #0F5132;
+  color-scheme: light;
+}
+
+.dark {
+  --theme-canvas: #0B1220;
+  --theme-surface: #111A2E;
+  --theme-surface-muted: #17233A;
+  --theme-ink: #F1F5F9;
+  --theme-ink-muted: #94A3B8;
+  --theme-hairline: #243552;
+  --theme-accent: #10B981;
+  --theme-accent-hover: #059669;
+  --theme-focus: #34D399;
+  color-scheme: dark;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    background-color: #F8F9FA;
-    color: #0F172A;
+    background-color: var(--theme-canvas);
+    color: var(--theme-ink);
+    transition: background-color 180ms ease, color 180ms ease;
   }
 
   /* Strict bilingual Kannada typography rule: Noto Sans Kannada, 1.8 line-height, never truncate with ellipsis */
@@ -46,7 +75,7 @@
 
   /* Subtle accessible focus ring */
   :focus-visible {
-    outline: 2px solid #0F5132;
+    outline: 2px solid var(--theme-focus);
     outline-offset: 2px;
   }
 }
