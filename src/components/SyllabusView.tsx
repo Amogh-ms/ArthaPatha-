@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { ArrowRight, Check, ExternalLink, Search, X } from 'lucide-react';
+import { ArrowRight, Bookmark, Check, ExternalLink, Search, X } from 'lucide-react';
 import { LESSONS } from '../data/lessons';
 import { GLOSSARY_BY_ID, GLOSSARY_TERMS } from '../data/glossary';
 import { UI } from '../data/uiStrings';
@@ -11,15 +11,19 @@ import type { ProgressState } from '../hooks/useProgress';
 
 interface SyllabusViewProps {
   progress: ProgressState;
+  bookmarkedLessons: string[];
+  onToggleBookmark: (letter: string) => void;
   onOpenLesson: (letter: string) => void;
   onOpenSimulator: () => void;
   onOpenGlossary: () => void;
 }
 
-type SyllabusFilter = 'all' | 'complete' | 'overview' | 'done';
+type SyllabusFilter = 'all' | 'complete' | 'overview' | 'done' | 'saved';
 
 export const SyllabusView: React.FC<SyllabusViewProps> = ({
   progress,
+  bookmarkedLessons,
+  onToggleBookmark,
   onOpenLesson,
   onOpenSimulator,
   onOpenGlossary,
@@ -45,6 +49,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
       if (filter === 'complete' && lesson.status !== 'complete') return false;
       if (filter === 'overview' && lesson.status !== 'overview') return false;
       if (filter === 'done' && !progress.completedLessons.includes(lesson.letter)) return false;
+      if (filter === 'saved' && !bookmarkedLessons.includes(lesson.letter)) return false;
       if (tokens.length === 0) return true;
 
       const glossaryText = lesson.glossaryTermIds
@@ -135,7 +140,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
 
       return { lesson, matchHint: null as string | null };
     });
-  }, [filter, query, progress.completedLessons, lang]);
+  }, [filter, query, progress.completedLessons, bookmarkedLessons, lang]);
 
   const matchingLetters = useMemo(
     () => new Set(searchResults.map((r) => r.lesson.letter)),
@@ -316,6 +321,7 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
                   ['complete', `Complete (${completeCount})`],
                   ['overview', `Draft (${overviewCount})`],
                   ['done', `Read (${progress.completedLessons.length})`],
+                  ['saved', `Saved (${bookmarkedLessons.length})`],
                 ] as [SyllabusFilter, string][]
               ).map(([key, label]) => (
                 <button
@@ -381,9 +387,13 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
 
         {/* Zero-Pill Editorial Module Grid */}
         {searchResults.length === 0 ? (
-          <div className="py-16 text-center bg-white dark:bg-[#111A2E] border border-[#CFE0F0] dark:border-[#243552] rounded-xl">
+          <div className="py-16 text-center bg-white dark:bg-[#111A2E] border border-[#CFE0F0] dark:border-[#243552] rounded-xl px-4">
             <p className="text-sm text-slate-600 dark:text-slate-300">
-              No modules match “{query.trim()}”. Try keywords like Demat, SIP, CDSL, Dividend, P/E, or Stop-Loss.
+              {filter === 'saved' && !query.trim()
+                ? lang === 'kn'
+                  ? 'ಇನ್ನೂ ಯಾವುದೇ ಪಾಠಗಳನ್ನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿಲ್ಲ. ಯಾವುದೇ ಪಾಠದ ಕಾರ್ಡ್‌ನಲ್ಲಿರುವ ಬುಕ್‌ಮಾರ್ಕ್ ಐಕಾನ್ ಒತ್ತಿ.'
+                  : 'No lessons bookmarked yet. Click the bookmark icon on any module card or inside a lesson to save it here.'
+                : `No modules match “${query.trim()}”. Try keywords like Demat, SIP, CDSL, Dividend, P/E, or Stop-Loss.`}
             </p>
             <button
               type="button"
@@ -400,73 +410,97 @@ export const SyllabusView: React.FC<SyllabusViewProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px bg-[#CFE0F0] dark:bg-[#243552] border border-[#CFE0F0] dark:border-[#243552] rounded-xl overflow-hidden">
             {searchResults.map(({ lesson, matchHint }) => {
               const isRead = progress.completedLessons.includes(lesson.letter);
+              const isSaved = bookmarkedLessons.includes(lesson.letter);
               const qScore = progress.quizScores[lesson.letter];
               return (
-                <button
+                <div
                   key={lesson.letter}
-                  type="button"
-                  onClick={() => onOpenLesson(lesson.letter)}
-                  className="group text-left bg-white dark:bg-[#111A2E] hover:bg-[#F2F7FD] dark:hover:bg-[#17233A] p-6 flex flex-col justify-between gap-4 transition-colors cursor-pointer"
+                  className="relative group bg-white dark:bg-[#111A2E] hover:bg-[#F2F7FD] dark:hover:bg-[#17233A] transition-colors flex flex-col"
                 >
-                  <div className="space-y-3">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <span
-                        style={{ fontFamily: 'var(--font-display)' }}
-                        className="text-3xl font-semibold text-[#0F5132] dark:text-emerald-400 leading-none tabular-nums"
-                      >
-                        {lesson.letter}
-                      </span>
-                      <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
-                        <span>{lesson.status === 'complete' ? 'Complete' : 'Draft overview'}</span>
-                        <span aria-hidden="true">·</span>
-                        <span className="tabular-nums">{lesson.readMinutes} min</span>
-                      </div>
-                    </div>
-
-                    <BilingualText
-                      text={lesson.title}
-                      className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0F5132] dark:group-hover:text-emerald-400 transition-colors"
-                      knClassName="text-sm text-slate-600 dark:text-slate-300 font-normal"
-                    />
-
-                    <p
-                      lang={lang === 'kn' ? 'kn' : 'en'}
-                      className={`text-xs text-slate-500 dark:text-slate-400 ${lang === 'kn' ? 'leading-[1.8]' : 'leading-relaxed'}`}
-                    >
-                      {lang === 'kn' ? lesson.subtitle.kn : lesson.subtitle.en}
-                    </p>
-
-                    {matchHint && (
-                      <div className="text-[11px] text-[#0F5132] dark:text-emerald-400 font-medium pt-1">
-                        Matched: <span lang={lang === 'kn' ? 'kn' : 'en'} className="font-normal text-slate-700 dark:text-slate-300">{matchHint}</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <div className="pt-3 border-t border-[#DCE9F5] dark:border-[#1E2E47] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                    <div className="flex items-center gap-2">
-                      {isRead ? (
-                        <span className="inline-flex items-center gap-1 font-medium text-[#0F5132] dark:text-emerald-400">
-                          <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                          <span>Read</span>
+                  <button
+                    type="button"
+                    onClick={() => onOpenLesson(lesson.letter)}
+                    className="w-full h-full text-left p-6 flex flex-col justify-between gap-4 cursor-pointer"
+                  >
+                    <div className="space-y-3">
+                      <div className="flex items-baseline justify-between gap-3 pr-8">
+                        <span
+                          style={{ fontFamily: 'var(--font-display)' }}
+                          className="text-3xl font-semibold text-[#0F5132] dark:text-emerald-400 leading-none tabular-nums"
+                        >
+                          {lesson.letter}
                         </span>
-                      ) : (
-                        <span className="capitalize">{lesson.level}</span>
-                      )}
-                      {qScore && (
-                        <>
+                        <div className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5 whitespace-nowrap">
+                          <span>{lesson.status === 'complete' ? 'Complete' : 'Draft overview'}</span>
                           <span aria-hidden="true">·</span>
-                          <span className="font-mono tabular-nums">
-                            Quiz {qScore.best}/{qScore.total}
-                          </span>
-                        </>
+                          <span className="tabular-nums">{lesson.readMinutes} min</span>
+                        </div>
+                      </div>
+
+                      <BilingualText
+                        text={lesson.title}
+                        className="text-base font-semibold text-slate-900 dark:text-slate-100 group-hover:text-[#0F5132] dark:group-hover:text-emerald-400 transition-colors"
+                        knClassName="text-sm text-slate-600 dark:text-slate-300 font-normal"
+                      />
+
+                      <p
+                        lang={lang === 'kn' ? 'kn' : 'en'}
+                        className={`text-xs text-slate-500 dark:text-slate-400 ${lang === 'kn' ? 'leading-[1.8]' : 'leading-relaxed'}`}
+                      >
+                        {lang === 'kn' ? lesson.subtitle.kn : lesson.subtitle.en}
+                      </p>
+
+                      {matchHint && (
+                        <div className="text-[11px] text-[#0F5132] dark:text-emerald-400 font-medium pt-1">
+                          Matched: <span lang={lang === 'kn' ? 'kn' : 'en'} className="font-normal text-slate-700 dark:text-slate-300">{matchHint}</span>
+                        </div>
                       )}
                     </div>
-                    <span className="font-medium text-slate-700 dark:text-slate-300 group-hover:text-[#0F5132] dark:group-hover:text-emerald-400 inline-flex items-center gap-1">
-                      Open <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </button>
+
+                    <div className="pt-3 border-t border-[#DCE9F5] dark:border-[#1E2E47] flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-2">
+                        {isRead ? (
+                          <span className="inline-flex items-center gap-1 font-medium text-[#0F5132] dark:text-emerald-400">
+                            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                            <span>Read</span>
+                          </span>
+                        ) : (
+                          <span className="capitalize">{lesson.level}</span>
+                        )}
+                        {qScore && (
+                          <>
+                            <span aria-hidden="true">·</span>
+                            <span className="font-mono tabular-nums">
+                              Quiz {qScore.best}/{qScore.total}
+                            </span>
+                          </>
+                        )}
+                      </div>
+                      <span className="font-medium text-slate-700 dark:text-slate-300 group-hover:text-[#0F5132] dark:group-hover:text-emerald-400 inline-flex items-center gap-1">
+                        Open <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                      </span>
+                    </div>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => onToggleBookmark(lesson.letter)}
+                    aria-pressed={isSaved}
+                    aria-label={
+                      isSaved
+                        ? `Remove lesson ${lesson.letter} from bookmarks`
+                        : `Bookmark lesson ${lesson.letter}`
+                    }
+                    title={isSaved ? 'Remove bookmark' : 'Save lesson to bookmarks'}
+                    className={`absolute top-5 right-4 z-10 p-1.5 rounded-md transition-colors cursor-pointer ${
+                      isSaved
+                        ? 'text-[#0F5132] dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/60'
+                        : 'text-slate-400 dark:text-slate-500 hover:text-[#0F5132] dark:hover:text-emerald-400 hover:bg-[#DCE9F5]/80 dark:hover:bg-[#243552]'
+                    }`}
+                  >
+                    <Bookmark className={`w-4 h-4 ${isSaved ? 'fill-current' : ''}`} aria-hidden="true" />
+                  </button>
+                </div>
               );
             })}
           </div>

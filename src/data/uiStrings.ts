@@ -5,6 +5,10 @@ export const UI: Record<string, BilingualString> = {
     en: 'ArthaPatha',
     kn: 'ಅರ್ಥಪಥ',
   },
+  navHome: {
+    en: 'Home',
+    kn: 'ಮುಖಪುಟ',
+  },
   navSyllabus: {
     en: 'Syllabus',
     kn: 'ಪಠ್ಯಕ್ರಮ',

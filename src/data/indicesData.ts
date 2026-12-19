@@ -1,5 +1,10 @@
 import type { BilingualString } from './schema';
 
+export interface IndexMilestone {
+  year: string;
+  event: BilingualString;
+}
+
 export interface MarketIndexInfo {
   id: 'nifty50' | 'sensex' | 'banknifty';
   name: BilingualString;
@@ -9,6 +14,7 @@ export interface MarketIndexInfo {
   baseValue: string;
   methodology: BilingualString;
   history: BilingualString;
+  milestones: IndexMilestone[];
   calculationSteps: BilingualString[];
   keyTakeaway: BilingualString;
   rebalanceNote: BilingualString;
@@ -61,6 +67,20 @@ export const MARKET_INDICES: MarketIndexInfo[] = [
       en: 'Launched by NSE Indices (formerly IISL) in April 1996 with a base date of November 3, 1995 and a base value of 1,000. It tracks 50 large, liquid Indian companies across major economic sectors and is the most widely used benchmark for Indian index mutual funds and ETFs.',
       kn: 'ನವೆಂಬರ್ 3, 1995 ರ ಮೂಲ ದಿನಾಂಕ ಮತ್ತು 1,000 ಮೂಲ ಮೌಲ್ಯದೊಂದಿಗೆ ಏಪ್ರಿಲ್ 1996 ರಲ್ಲಿ NSE ನಿಫ್ಟಿ 50 ಅನ್ನು ಆರಂಭಿಸಿತು. ಇದು ಪ್ರಮುಖ ಆರ್ಥಿಕ ವಲಯಗಳ 50 ದೊಡ್ಡ ಮತ್ತು ದ್ರವ್ಯ ಭಾರತೀಯ ಕಂಪನಿಗಳನ್ನು ಒಳಗೊಂಡಿದ್ದು, ಇಂಡೆಕ್ಸ್ ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ಮತ್ತು ETF ಗಳಿಗೆ ಪ್ರಮುಖ ಮಾನದಂಡವಾಗಿದೆ.',
     },
+    milestones: [
+      {
+        year: 'Nov 1995',
+        event: { en: 'Base date established with index value set to 1,000.', kn: 'ಸೂಚ್ಯಂಕದ ಮೂಲ ದಿನಾಂಕ ಮತ್ತು 1,000 ಮೂಲ ಮೌಲ್ಯ ನಿಗದಿ.' },
+      },
+      {
+        year: 'Apr 1996',
+        event: { en: 'Official launch of S&P CNX Nifty (later renamed Nifty 50).', kn: 'ನಿಫ್ಟಿ 50 ಅಧಿಕೃತವಾಗಿ ಮಾರುಕಟ್ಟೆಯಲ್ಲಿ ಆರಂಭ.' },
+      },
+      {
+        year: 'Jun 2009',
+        event: { en: 'Shifted from full market-cap to free-float market-cap weighting.', kn: 'ಪೂರ್ಣ ಮಾರುಕಟ್ಟೆ ಮೌಲ್ಯದಿಂದ ಫ್ರೀ-ಫ್ಲೋಟ್ ವಿಧಾನಕ್ಕೆ ಬದಲಾವಣೆ.' },
+      },
+    ],
     calculationSteps: [
       {
         en: 'For each of the 50 companies, multiply Share Price × Total Shares × Investible Weight Factor (IWF, the public free-float ratio).',
@@ -104,6 +124,20 @@ export const MARKET_INDICES: MarketIndexInfo[] = [
       en: 'Introduced on January 1, 1986 with a base year of 1978–79 and base value of 100, the Sensex (Sensitive Index) is India’s oldest equity benchmark. Its 30 established blue-chip companies span key sectors of the Indian economy.',
       kn: '1978–79 ಮೂಲ ವರ್ಷ ಮತ್ತು 100 ಮೂಲ ಮೌಲ್ಯದೊಂದಿಗೆ ಜನವರಿ 1, 1986 ರಂದು ಆರಂಭವಾದ ಸೆನ್ಸೆಕ್ಸ್ ಭಾರತದ ಅತ್ಯಂತ ಹಳೆಯ ಷೇರು ಸೂಚ್ಯಂಕವಾಗಿದೆ. ಇದು ಭಾರತೀಯ ಆರ್ಥಿಕತೆಯ ಪ್ರಮುಖ ವಲಯಗಳ 30 ಬ್ಲೂ-ಚಿಪ್ ಕಂಪನಿಗಳನ್ನು ಪ್ರತಿನಿಧಿಸುತ್ತದೆ.',
     },
+    milestones: [
+      {
+        year: '1978–79',
+        event: { en: 'Base fiscal year selected with base value equal to 100.', kn: '100 ಮೂಲ ಮೌಲ್ಯದೊಂದಿಗೆ 1978–79 ಮೂಲ ವರ್ಷ ಆಯ್ಕೆ.' },
+      },
+      {
+        year: 'Jan 1986',
+        event: { en: 'BSE officially launched the 30-stock Sensex benchmark.', kn: '30 ಕಂಪನಿಗಳ ಸೆನ್ಸೆಕ್ಸ್ ಸೂಚ್ಯಂಕವನ್ನು BSE ಆರಂಭಿಸಿತು.' },
+      },
+      {
+        year: 'Sep 2003',
+        event: { en: 'Adopted free-float market-capitalization methodology.', kn: 'ಮುಕ್ತ-ಹರಿವಿನ ಮಾರುಕಟ್ಟೆ ಮೌಲ್ಯ (Free-Float) ವಿಧಾನ ಜಾರಿ.' },
+      },
+    ],
     calculationSteps: [
       {
         en: 'Compute each company’s Free-Float Market Cap using BSE’s assigned free-float factor band.',
@@ -147,6 +181,20 @@ export const MARKET_INDICES: MarketIndexInfo[] = [
       en: 'Launched in 2003 with a base date of January 1, 2000 (base value 1,000), Nifty Bank tracks the 12 most liquid and large capitalized Indian banking stocks listed on NSE—both private and public-sector banks.',
       kn: 'ಜನವರಿ 1, 2000 ರ ಮೂಲ ದಿನಾಂಕ (ಮೂಲ ಮೌಲ್ಯ 1,000) ದೊಂದಿಗೆ 2003 ರಲ್ಲಿ ಆರಂಭವಾದ ನಿಫ್ಟಿ ಬ್ಯಾಂಕ್, NSE ನಲ್ಲಿ ಪಟ್ಟಿಮಾಡಲ್ಪಟ್ಟ 12 ಪ್ರಮುಖ ಖಾಸಗಿ ಮತ್ತು ಸರ್ಕಾರಿ ಬ್ಯಾಂಕ್ ಷೇರುಗಳನ್ನು ಅಳೆಯುತ್ತದೆ.',
     },
+    milestones: [
+      {
+        year: 'Jan 2000',
+        event: { en: 'Base date established with index value set to 1,000.', kn: '1,000 ಮೂಲ ಮೌಲ್ಯದೊಂದಿಗೆ ಜನವರಿ 2000 ಮೂಲ ದಿನಾಂಕ.' },
+      },
+      {
+        year: 'Sep 2003',
+        event: { en: 'Launched to track 12 liquid private & public-sector banks.', kn: '12 ಪ್ರಮುಖ ಬ್ಯಾಂಕ್‌ಗಳಿಗಾಗಿ ನಿಫ್ಟಿ ಬ್ಯಾಂಕ್ ಆರಂಭ.' },
+      },
+      {
+        year: 'Ongoing',
+        event: { en: 'Single-stock weight caps prevent one bank from dominating.', kn: 'ಒಂದೇ ಬ್ಯಾಂಕ್ ಅತಿಯಾದ ಪ್ರಭಾವ ಬೀರದಂತೆ ಪಾಲಿನ ಮಿತಿ.' },
+      },
+    ],
     calculationSteps: [
       {
         en: 'Select the 12 largest, most liquid Indian banking stocks trading on NSE.',

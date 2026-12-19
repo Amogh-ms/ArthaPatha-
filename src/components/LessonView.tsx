@@ -1,11 +1,17 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   AlertTriangle,
+  Bookmark,
   Check,
   CheckSquare,
+  ChevronDown,
+  Copy,
+  Download,
   ExternalLink,
+  FileText,
+  Printer,
   Square,
 } from 'lucide-react';
 import type { Lesson } from '../data/schema';
@@ -15,11 +21,14 @@ import { UI } from '../data/uiStrings';
 import { BilingualText } from './BilingualText';
 import { SafeImage } from './SafeImage';
 import { useLanguage } from '../utils/i18n';
+import { buildLessonTextSummary, downloadLessonTextSummary } from '../utils/exportLesson';
 import type { ProgressState } from '../hooks/useProgress';
 
 interface LessonViewProps {
   lesson: Lesson;
   progress: ProgressState;
+  isBookmarked: boolean;
+  onToggleBookmark: () => void;
   onBack: () => void;
   onOpenLesson: (letter: string) => void;
   onOpenGlossaryTerm: (termId: string) => void;
@@ -31,6 +40,8 @@ interface LessonViewProps {
 export const LessonView: React.FC<LessonViewProps> = ({
   lesson,
   progress,
+  isBookmarked,
+  onToggleBookmark,
   onBack,
   onOpenLesson,
   onOpenGlossaryTerm,
@@ -41,13 +52,65 @@ export const LessonView: React.FC<LessonViewProps> = ({
   const { lang, t } = useLanguage();
   const [selectedAnswers, setSelectedAnswers] = useState<Record<string, number>>({});
   const [submittedQuiz, setSubmittedQuiz] = useState(false);
+  const [exportOpen, setExportOpen] = useState(false);
+  const [exportNotice, setExportNotice] = useState<string | null>(null);
+  const exportMenuRef = useRef<HTMLDivElement | null>(null);
 
   // Reset quiz selection state when switching lessons
   useEffect(() => {
     setSelectedAnswers({});
     setSubmittedQuiz(false);
+    setExportOpen(false);
+    setExportNotice(null);
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [lesson.letter]);
+
+  // Close export dropdown on outside click or Escape
+  useEffect(() => {
+    if (!exportOpen) return;
+    const onDocClick = (e: MouseEvent) => {
+      if (exportMenuRef.current && !exportMenuRef.current.contains(e.target as Node)) {
+        setExportOpen(false);
+      }
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setExportOpen(false);
+    };
+    document.addEventListener('mousedown', onDocClick);
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('mousedown', onDocClick);
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [exportOpen]);
+
+  const showNotice = (msg: string) => {
+    setExportNotice(msg);
+    window.setTimeout(() => setExportNotice(null), 3200);
+  };
+
+  const handlePrintPdf = () => {
+    setExportOpen(false);
+    // Allow dropdown to unmount cleanly before invoking print dialog
+    window.setTimeout(() => window.print(), 60);
+  };
+
+  const handleDownloadTxt = () => {
+    const filename = downloadLessonTextSummary(lesson, lang, progress.checkedItems);
+    setExportOpen(false);
+    showNotice(`Saved ${filename}`);
+  };
+
+  const handleCopySummary = async () => {
+    const text = buildLessonTextSummary(lesson, lang, progress.checkedItems);
+    setExportOpen(false);
+    try {
+      await navigator.clipboard.writeText(text);
+      showNotice('Summary copied to clipboard');
+    } catch {
+      showNotice('Could not copy automatically — try Download .txt');
+    }
+  };
 
   const idx = LESSONS.findIndex((l) => l.letter === lesson.letter);
   const prevLesson = idx > 0 ? LESSONS[idx - 1] : null;
@@ -69,9 +132,20 @@ export const LessonView: React.FC<LessonViewProps> = ({
   );
 
   return (
-    <article className="space-y-12 max-w-4xl mx-auto">
-      {/* Top Breadcrumb & Completion Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#CFE0F0] dark:border-[#243552] pb-4">
+    <article className="space-y-12 max-w-4xl mx-auto print:space-y-8">
+      {/* Print-Only Header */}
+      <div className="hidden print:flex items-baseline justify-between border-b-2 border-[#0F5132] pb-3 mb-4">
+        <div>
+          <div className="text-base font-bold text-[#0F5132]">ArthaPatha — Indian Share Market A–Z</div>
+          <div className="text-xs text-slate-600">
+            Offline Study Sheet · Module {lesson.letter} of Z ({lang === 'both' ? 'English + Kannada' : lang === 'kn' ? 'Kannada' : 'English'})
+          </div>
+        </div>
+        <div className="text-[11px] text-slate-500">Educational only · Illustrative figures</div>
+      </div>
+
+      {/* Top Breadcrumb & Actions */}
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#CFE0F0] dark:border-[#243552] pb-4 print:hidden">
         <button
           type="button"
           onClick={onBack}
@@ -81,19 +155,109 @@ export const LessonView: React.FC<LessonViewProps> = ({
           <span>{t(UI.backToSyllabus)}</span>
         </button>
 
-        <button
-          type="button"
-          onClick={() => onToggleComplete(lesson.letter)}
-          className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
-            isCompleted
-              ? 'bg-[#0F5132] dark:bg-emerald-600 text-white border-[#0F5132] dark:border-emerald-500'
-              : 'bg-white dark:bg-[#111A2E] text-slate-800 dark:text-slate-100 border-[#BFD4E8] dark:border-[#2E4263] hover:border-[#0F5132] dark:hover:border-emerald-400'
-          }`}
-        >
-          <Check className="w-3.5 h-3.5" aria-hidden="true" />
-          <span>{isCompleted ? t(UI.markedComplete) : t(UI.markComplete)}</span>
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Export Dropdown: PDF Print / Text Summary / Copy */}
+          <div className="relative" ref={exportMenuRef}>
+            <button
+              type="button"
+              onClick={() => setExportOpen((v) => !v)}
+              aria-haspopup="menu"
+              aria-expanded={exportOpen}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium rounded-lg border bg-white dark:bg-[#111A2E] text-slate-800 dark:text-slate-100 border-[#BFD4E8] dark:border-[#2E4263] hover:border-[#0F5132] dark:hover:border-emerald-400 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{lang === 'kn' ? 'ರಫ್ತು / PDF' : 'Export'}</span>
+              <ChevronDown className="w-3.5 h-3.5 opacity-70" aria-hidden="true" />
+            </button>
+
+            {exportOpen && (
+              <div
+                role="menu"
+                className="absolute right-0 mt-1.5 w-60 rounded-xl bg-white dark:bg-[#111A2E] border border-[#CFE0F0] dark:border-[#243552] shadow-xl py-1.5 z-30"
+              >
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handlePrintPdf}
+                  className="w-full px-3.5 py-2.5 text-left text-xs text-slate-800 dark:text-slate-100 hover:bg-[#F2F7FD] dark:hover:bg-[#17233A] flex items-center gap-2.5 cursor-pointer"
+                >
+                  <Printer className="w-4 h-4 text-[#0F5132] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="font-semibold">Print / Save as PDF</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Clean A4 layout with Kannada fonts</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={handleDownloadTxt}
+                  className="w-full px-3.5 py-2.5 text-left text-xs text-slate-800 dark:text-slate-100 hover:bg-[#F2F7FD] dark:hover:bg-[#17233A] flex items-center gap-2.5 cursor-pointer"
+                >
+                  <FileText className="w-4 h-4 text-[#0F5132] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="font-semibold">Download Summary (.txt)</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">All 10 blocks + quiz answer key</div>
+                  </div>
+                </button>
+                <button
+                  type="button"
+                  role="menuitem"
+                  onClick={() => void handleCopySummary()}
+                  className="w-full px-3.5 py-2.5 text-left text-xs text-slate-800 dark:text-slate-100 hover:bg-[#F2F7FD] dark:hover:bg-[#17233A] flex items-center gap-2.5 cursor-pointer"
+                >
+                  <Copy className="w-4 h-4 text-[#0F5132] dark:text-emerald-400 shrink-0" aria-hidden="true" />
+                  <div>
+                    <div className="font-semibold">Copy Text Summary</div>
+                    <div className="text-[11px] text-slate-500 dark:text-slate-400">Paste into Notes or study groups</div>
+                  </div>
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={onToggleBookmark}
+            aria-pressed={isBookmarked}
+            className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              isBookmarked
+                ? 'bg-emerald-50 dark:bg-emerald-950/50 text-[#0F5132] dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
+                : 'bg-white dark:bg-[#111A2E] text-slate-800 dark:text-slate-100 border-[#BFD4E8] dark:border-[#2E4263] hover:border-[#0F5132] dark:hover:border-emerald-400'
+            }`}
+          >
+            <Bookmark className={`w-3.5 h-3.5 ${isBookmarked ? 'fill-current' : ''}`} aria-hidden="true" />
+            <span>
+              {isBookmarked
+                ? lang === 'kn' ? 'ಉಳಿಸಲಾಗಿದೆ' : 'Saved'
+                : lang === 'kn' ? 'ಉಳಿಸಿ' : 'Save'}
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onToggleComplete(lesson.letter)}
+            className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-medium rounded-lg border transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+              isCompleted
+                ? 'bg-[#0F5132] dark:bg-emerald-600 text-white border-[#0F5132] dark:border-emerald-500'
+                : 'bg-white dark:bg-[#111A2E] text-slate-800 dark:text-slate-100 border-[#BFD4E8] dark:border-[#2E4263] hover:border-[#0F5132] dark:hover:border-emerald-400'
+            }`}
+          >
+            <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            <span>{isCompleted ? t(UI.markedComplete) : t(UI.markComplete)}</span>
+          </button>
+        </div>
       </div>
+
+      {/* Inline Export Feedback Notice */}
+      {exportNotice && (
+        <div
+          role="status"
+          className="print:hidden px-4 py-2.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-xs font-medium text-[#0F5132] dark:text-emerald-300 flex items-center gap-2"
+        >
+          <Check className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+          <span>{exportNotice}</span>
+        </div>
+      )}
 
       {/* Lesson Hero Header */}
       <header className="space-y-4">
@@ -481,7 +645,7 @@ export const LessonView: React.FC<LessonViewProps> = ({
                 </div>
 
                 {submittedQuiz && (
-                  <div className="pt-3 border-t border-[#DCE9F5] dark:border-[#1E2E47] text-xs space-y-1">
+                  <div className="pt-3 border-t border-[#DCE9F5] dark:border-[#1E2E47] text-xs space-y-1 print:hidden">
                     <span
                       className={`font-semibold ${
                         isCorrect ? 'text-[#0F5132] dark:text-emerald-400' : 'text-[#991B1B] dark:text-rose-400'
@@ -492,12 +656,20 @@ export const LessonView: React.FC<LessonViewProps> = ({
                     <BilingualText text={q.explanation} className="text-slate-600 dark:text-slate-300" />
                   </div>
                 )}
+
+                {/* Print-only Answer Key */}
+                <div className="hidden print:block pt-2 border-t border-slate-200 text-xs text-slate-700">
+                  <span className="font-semibold text-[#0F5132]">
+                    Answer: {String.fromCharCode(65 + q.correctIndex)}.
+                  </span>{' '}
+                  <BilingualText text={q.explanation} as="span" layout="inline" className="text-slate-700" />
+                </div>
               </div>
             );
           })}
         </div>
 
-        <div className="flex flex-wrap items-center gap-4">
+        <div className="flex flex-wrap items-center gap-4 print:hidden">
           {!submittedQuiz ? (
             <button
               type="button"
@@ -560,10 +732,19 @@ export const LessonView: React.FC<LessonViewProps> = ({
         </ul>
       </section>
 
+      {/* Print-Only Educational Disclaimer Footer */}
+      <div className="hidden print:block pt-4 mt-6 border-t border-slate-300 text-[11px] text-slate-600 space-y-1">
+        <div className="font-semibold text-slate-800">Educational Notice &amp; SEBI Investor Protection</div>
+        <p>
+          ArthaPatha is strictly an educational resource. Nothing in this document is investment advice, a stock tip, or a return guarantee. All worked examples are static illustrative figures only.
+        </p>
+        <p>SEBI Investor Education: https://investor.sebi.gov.in · SCORES: https://scores.sebi.gov.in</p>
+      </div>
+
       {/* Previous / Next Module Navigation */}
       <nav
         aria-label="Lesson navigation"
-        className="pt-8 border-t border-[#CFE0F0] dark:border-[#243552] flex items-center justify-between gap-4"
+        className="pt-8 border-t border-[#CFE0F0] dark:border-[#243552] flex items-center justify-between gap-4 print:hidden"
       >
         {prevLesson ? (
           <button

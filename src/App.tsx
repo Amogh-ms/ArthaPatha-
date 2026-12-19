@@ -1,11 +1,13 @@
 import { useState } from 'react';
-import { Menu, Moon, Sun, X } from 'lucide-react';
+import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react';
 import { LanguageProvider, useLanguage } from './utils/i18n';
 import { ThemeProvider, useTheme } from './utils/theme';
 import { LESSON_BY_LETTER } from './data/lessons';
 import { UI } from './data/uiStrings';
 import type { LanguageMode } from './data/schema';
 import { useProgress } from './hooks/useProgress';
+import { useBookmarks } from './hooks/useBookmarks';
+import { HomeView } from './components/HomeView';
 import { SyllabusView } from './components/SyllabusView';
 import { LessonView } from './components/LessonView';
 import { GlossaryView } from './components/GlossaryView';
@@ -14,8 +16,11 @@ import { SimulatorView } from './components/SimulatorView';
 import { QuizzesView } from './components/QuizzesView';
 import { ComplianceFooter } from './components/ComplianceFooter';
 import { AiChatWidget } from './components/AiChatWidget';
+import { BookmarksDrawer } from './components/BookmarksDrawer';
+import { BrandLogo } from './components/BrandLogo';
+import { MarketIndicesSection } from './components/MarketIndicesSection';
 
-type RouteView = 'syllabus' | 'lesson' | 'glossary' | 'calculators' | 'simulator' | 'quizzes';
+type RouteView = 'home' | 'syllabus' | 'indices' | 'lesson' | 'glossary' | 'calculators' | 'simulator' | 'quizzes';
 
 function AppShell() {
   const { lang, setLang, t } = useLanguage();
@@ -29,10 +34,20 @@ function AppShell() {
     resetProgress,
   } = useProgress();
 
-  const [view, setView] = useState<RouteView>('syllabus');
+  const {
+    bookmarks,
+    totalCount: bookmarksCount,
+    isLessonBookmarked,
+    toggleLessonBookmark,
+    toggleGlossaryBookmark,
+    clearAllBookmarks,
+  } = useBookmarks();
+
+  const [view, setView] = useState<RouteView>('home');
   const [activeLetter, setActiveLetter] = useState<string>('A');
   const [glossaryHighlight, setGlossaryHighlight] = useState<string | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [bookmarksOpen, setBookmarksOpen] = useState(false);
 
   const openLesson = (letter: string) => {
     setActiveLetter(letter);
@@ -60,23 +75,26 @@ function AppShell() {
   return (
     <div className="min-h-screen flex flex-col bg-[#EBF4FC] text-[#0F172A] dark:bg-[#0B1220] dark:text-[#F1F5F9] transition-colors">
       {/* Strict 3-Zone Top Navigation Contract */}
-      <header className="sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#111A2E]/95 backdrop-blur-xs border-b border-[#CFE0F0] dark:border-[#243552] transition-colors">
+      <header className="sticky top-0 z-30 h-14 bg-white/95 dark:bg-[#111A2E]/95 backdrop-blur-xs border-b border-[#CFE0F0] dark:border-[#243552] transition-colors print:hidden">
         <div className="max-w-6xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8">
-          {/* Zone 1: Single-element brand wordmark */}
+          {/* Zone 1: Brand logo + wordmark */}
           <button
             type="button"
-            onClick={() => navigate('syllabus')}
+            onClick={() => navigate('home')}
             style={{ fontFamily: 'var(--font-display)' }}
-            className="text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2.5 text-lg font-bold tracking-tight text-slate-900 dark:text-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            ArthaPatha
+            <BrandLogo size="md" />
+            <span>ArthaPatha</span>
           </button>
 
-          {/* Zone 2: 5 clean single-line text nav links */}
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
+          {/* Zone 2: Clean single-line text nav links */}
+          <nav className="hidden md:flex items-center gap-5 text-sm font-medium text-slate-600 dark:text-slate-300" aria-label="Primary">
             {(
               [
+                ['home', 'Home'],
                 ['syllabus', 'Syllabus'],
+                ['indices', 'Indices'],
                 ['glossary', 'Glossary'],
                 ['calculators', 'Calculators'],
                 ['simulator', 'Simulator'],
@@ -126,7 +144,9 @@ function AppShell() {
           <div className="md:hidden bg-white dark:bg-[#111A2E] border-b border-[#CFE0F0] dark:border-[#243552] px-5 py-4 space-y-2 shadow-sm">
             {(
               [
+                ['home', 'Home'],
                 ['syllabus', 'Syllabus'],
+                ['indices', 'Indices'],
                 ['glossary', 'Glossary'],
                 ['calculators', 'Calculators'],
                 ['simulator', 'Simulator'],
@@ -153,7 +173,7 @@ function AppShell() {
       {/* Main Content */}
       <main className="flex-1 max-w-6xl w-full mx-auto px-5 sm:px-8 pt-6">
         {/* Inline Workspace Toolbar: Language Switcher + Dark Theme Toggle */}
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CFE0F0] dark:border-[#243552]">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-[#CFE0F0] dark:border-[#243552] print:hidden">
           <div className="text-xs text-slate-600 dark:text-slate-400">
             <span>Reading language</span>
             <span aria-hidden="true" className="mx-1.5">·</span>
@@ -191,6 +211,26 @@ function AppShell() {
 
             <button
               type="button"
+              onClick={() => setBookmarksOpen(true)}
+              aria-label={`Open saved bookmarks (${bookmarksCount})`}
+              className={`inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                bookmarksCount > 0
+                  ? 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-[#0F5132] dark:text-emerald-300 hover:bg-emerald-100/80 dark:hover:bg-emerald-900/50'
+                  : 'bg-white dark:bg-[#111A2E] border-[#CFE0F0] dark:border-[#243552] text-slate-700 dark:text-slate-200 hover:bg-[#F2F7FD] dark:hover:bg-[#17233A]'
+              }`}
+            >
+              <Bookmark
+                className={`w-3.5 h-3.5 ${bookmarksCount > 0 ? 'fill-current' : ''}`}
+                aria-hidden="true"
+              />
+              <span>{lang === 'kn' ? 'ಉಳಿಸಿದವು' : 'Bookmarks'}</span>
+              {bookmarksCount > 0 && (
+                <span className="font-mono text-[11px] tabular-nums">({bookmarksCount})</span>
+              )}
+            </button>
+
+            <button
+              type="button"
               onClick={toggleTheme}
               aria-pressed={theme === 'dark'}
               aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
@@ -211,9 +251,24 @@ function AppShell() {
           </div>
         </div>
 
+        {view === 'home' && (
+          <HomeView
+            progress={progress}
+            bookmarksCount={bookmarksCount}
+            onOpenLesson={openLesson}
+            onNavigate={(next) => navigate(next)}
+            onOpenBookmarks={() => setBookmarksOpen(true)}
+            onOpenIndices={() => navigate('indices')}
+          />
+        )}
+
+        {view === 'indices' && <MarketIndicesSection standalone />}
+
         {view === 'syllabus' && (
           <SyllabusView
             progress={progress}
+            bookmarkedLessons={bookmarks.lessonLetters}
+            onToggleBookmark={toggleLessonBookmark}
             onOpenLesson={openLesson}
             onOpenSimulator={() => navigate('simulator')}
             onOpenGlossary={() => {
@@ -227,6 +282,8 @@ function AppShell() {
           <LessonView
             lesson={activeLesson}
             progress={progress}
+            isBookmarked={isLessonBookmarked(activeLesson.letter)}
+            onToggleBookmark={() => toggleLessonBookmark(activeLesson.letter)}
             onBack={() => navigate('syllabus')}
             onOpenLesson={openLesson}
             onOpenGlossaryTerm={openGlossaryTerm}
@@ -240,6 +297,8 @@ function AppShell() {
           <GlossaryView
             highlightTermId={glossaryHighlight}
             onClearHighlight={() => setGlossaryHighlight(null)}
+            bookmarkedTermIds={bookmarks.glossaryTermIds}
+            onToggleBookmark={toggleGlossaryBookmark}
           />
         )}
 
@@ -257,6 +316,16 @@ function AppShell() {
       </main>
 
       <ComplianceFooter />
+      <BookmarksDrawer
+        open={bookmarksOpen}
+        onClose={() => setBookmarksOpen(false)}
+        bookmarks={bookmarks}
+        onOpenLesson={openLesson}
+        onOpenGlossaryTerm={openGlossaryTerm}
+        onRemoveLesson={toggleLessonBookmark}
+        onRemoveGlossary={toggleGlossaryBookmark}
+        onClearAll={clearAllBookmarks}
+      />
       <AiChatWidget />
     </div>
   );

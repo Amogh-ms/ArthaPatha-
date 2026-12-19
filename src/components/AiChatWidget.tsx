@@ -123,7 +123,7 @@ export const AiChatWidget: React.FC = () => {
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open ArthaPatha AI Tutor chat"
-          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0F5132] hover:bg-[#0B3E26] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg border border-white/20 dark:border-emerald-400/30 transition-colors cursor-pointer"
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#0F5132] hover:bg-[#0B3E26] dark:bg-emerald-600 dark:hover:bg-emerald-500 text-white text-xs font-semibold shadow-lg border border-white/20 dark:border-emerald-400/30 transition-colors cursor-pointer print:hidden"
         >
           <MessageSquare className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span lang={lang === 'kn' ? 'kn' : 'en'}>{launcherLabel}</span>
@@ -135,7 +135,7 @@ export const AiChatWidget: React.FC = () => {
         <aside
           role="dialog"
           aria-label="ArthaPatha AI Tutor"
-          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(560px,calc(100vh-5rem))] flex flex-col bg-white dark:bg-[#111A2E] border border-[#CFE0F0] dark:border-[#243552] rounded-2xl shadow-2xl overflow-hidden"
+          className="fixed bottom-4 right-4 z-50 w-[calc(100vw-2rem)] sm:w-[400px] h-[min(560px,calc(100vh-5rem))] flex flex-col bg-white dark:bg-[#111A2E] border border-[#CFE0F0] dark:border-[#243552] rounded-2xl shadow-2xl overflow-hidden print:hidden"
         >
           {/* Header */}
           <div className="px-4 py-3 bg-[#F2F7FD] dark:bg-[#17233A] border-b border-[#CFE0F0] dark:border-[#243552] flex items-center justify-between gap-2 shrink-0">

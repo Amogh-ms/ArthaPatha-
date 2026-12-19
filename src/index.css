@@ -90,3 +90,40 @@
     transition-duration: 0.01ms !important;
   }
 }
+
+/* Crisp printable PDF export (works cleanly even when dark mode is active) */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+
+  html,
+  body,
+  .dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  article section,
+  article table,
+  article tr,
+  article li {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  article a {
+    color: #0f5132 !important;
+    text-decoration: none;
+  }
+}
+

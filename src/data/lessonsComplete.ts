@@ -498,4 +498,549 @@ export const COMPLETE_LESSONS: Lesson[] = [
       { label: { en: 'SEBI Investor Education', kn: 'SEBI ಹೂಡಿಕೆದಾರರ ಶಿಕ್ಷಣ' }, url: 'https://investor.sebi.gov.in', publisher: 'SEBI' },
     ],
   },
+  {
+    letter: 'D',
+    slug: 'diversification-dividends-drawdowns',
+    status: 'complete',
+    readMinutes: 9,
+    level: 'beginner',
+    title: {
+      en: 'Diversification, Dividends & Drawdowns',
+      kn: 'ವೈವಿಧ್ಯೀಕರಣ, ಲಾಭಾಂಶ ಮತ್ತು ಕುಸಿತ',
+    },
+    subtitle: {
+      en: 'Spreading risk across sectors, understanding cash dividends, and recovering calmly from portfolio drawdowns.',
+      kn: 'ವಿವಿಧ ವಲಯಗಳಲ್ಲಿ ಅಪಾಯ ಹಂಚುವುದು, ನಗದು ಲಾಭಾಂಶ ಮತ್ತು ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ಕುಸಿತದಿಂದ ಶಾಂತವಾಗಿ ಚೇತರಿಸಿಕೊಳ್ಳುವುದು.',
+    },
+    syllabusPoints: [
+      { en: 'Why single-stock concentration creates catastrophic risk', kn: 'ಒಂದೇ ಷೇರಿನಲ್ಲಿ ಹಣ ಹಾಕುವುದರಿಂದ ಉಂಟಾಗುವ ದೊಡ್ಡ ಅಪಾಯ' },
+      { en: 'Cash dividend payout vs dividend yield math', kn: 'ನಗದು ಲಾಭಾಂಶ ಮತ್ತು ಲಾಭಾಂಶ ಇಳುವರಿ ಲೆಕ್ಕಾಚಾರ' },
+      { en: 'Asymmetric drawdown recovery math (50% drop needs +100% gain)', kn: 'ಕುಸಿತದಿಂದ ಚೇತರಿಕೆಯ ಗಣಿತ (50% ಕುಸಿತಕ್ಕೆ +100% ಏರಿಕೆ ಬೇಕು)' },
+    ],
+    concept: {
+      summary: {
+        en: 'Diversification protects you from permanent loss; dividends provide steady cash flow; drawdown math teaches why limiting losses matters more than chasing gains.',
+        kn: 'ವೈವಿಧ್ಯೀಕರಣವು ಶಾಶ್ವತ ನಷ್ಟದಿಂದ ರಕ್ಷಿಸುತ್ತದೆ; ಲಾಭಾಂಶವು ನಿರಂತರ ನಗದು ನೀಡುತ್ತದೆ; ಕುಸಿತದ ಗಣಿತವು ನಷ್ಟವನ್ನು ನಿಯಂತ್ರಿಸುವುದರ ಮಹತ್ವವನ್ನು ಕಲಿಸುತ್ತದೆ.',
+      },
+      paragraphs: [
+        {
+          en: 'Putting 80% of your savings into one company—even a famous Indian blue-chip—exposes you to business surprises, regulation changes, or leadership mistakes. Holding 12 to 20 well-understood companies across unrelated sectors (or owning a Nifty 50 index fund) cushions individual setbacks without wiping out your plan.',
+          kn: 'ನಿಮ್ಮ 80% ಉಳಿತಾಯವನ್ನು ಒಂದೇ ಪ್ರಸಿದ್ಧ ಕಂಪನಿಯಲ್ಲಿ ಹೂಡಿದರೂ, ವ್ಯಾಪಾರದ ಅಚ್ಚರಿಗಳು ಅಥವಾ ನಿಯಮಾವಳಿ ಬದಲಾವಣೆಗಳ ಅಪಾಯವಿರುತ್ತದೆ. ವಿಭಿನ್ನ ವಲಯಗಳ 12 ರಿಂದ 20 ಕಂಪನಿಗಳಲ್ಲಿ (ಅಥವಾ ನಿಫ್ಟಿ 50 ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ನಲ್ಲಿ) ಹೂಡಿಕೆ ಹಂಚುವುದರಿಂದ ಒಂದು ಕಂಪನಿಯ ಹಿನ್ನಡೆ ಇಡೀ ಯೋಜನೆಯನ್ನು ಹಾಳುಮಾಡುವುದಿಲ್ಲ.',
+        },
+        {
+          en: 'Dividends are portions of after-tax profit shared with shareholders in cash. Remember that dividend yield fluctuates daily as the share price moves: a ₹10 dividend on a ₹250 share is a 4% yield, while on a ₹500 share it is only 2%.',
+          kn: 'ಲಾಭಾಂಶವೆಂದರೆ ಕಂಪನಿಯು ತೆರಿಗೆಯ ನಂತರದ ಲಾಭದ ಒಂದು ಭಾಗವನ್ನು ಷೇರುದಾರರಿಗೆ ನಗದು ರೂಪದಲ್ಲಿ ಹಂಚುವುದು. ಷೇರು ಬೆಲೆ ಬದಲಾದಂತೆ ಲಾಭಾಂಶ ಇಳುವರಿಯೂ ಬದಲಾಗುತ್ತದೆ: ₹250 ಷೇರಿಗೆ ₹10 ಲಾಭಾಂಶವು 4% ಇಳುವರಿಯಾದರೆ, ₹500 ಷೇರಿಗೆ ಅದು ಕೇವಲ 2% ಆಗುತ್ತದೆ.',
+        },
+      ],
+      keyTakeaway: {
+        en: 'A 50% drawdown requires a 100% gain just to get back to breakeven—protecting your downside always comes first.',
+        kn: '50% ಕುಸಿತದಿಂದ ಮರಳಿ ಮೂಲ ಬೆಲೆಗೆ ಬರಲು 100% ಏರಿಕೆ ಬೇಕಾಗುತ್ತದೆ—ಆದ್ದರಿಂದ ಮೊದಲು ನಷ್ಟವನ್ನು ತಡೆಯುವುದೇ ಮುಖ್ಯ.',
+      },
+    },
+    indianMechanics: {
+      summary: {
+        en: 'Indian companies announce dividends with a Record Date / Ex-Date; payouts hit your linked bank account directly.',
+        kn: 'ಭಾರತೀಯ ಕಂಪನಿಗಳು ರೆಕಾರ್ಡ್ ಡೇಟ್ / ಎಕ್ಸ್-ಡೇಟ್‌ನೊಂದಿಗೆ ಲಾಭಾಂಶ ಘೋಷಿಸುತ್ತವೆ; ಹಣ ನೇರವಾಗಿ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಬರುತ್ತದೆ.',
+      },
+      points: [
+        { en: 'Bank Credit & TDS: Cash dividends go straight to your Demat-linked bank. Companies deduct 10% TDS if yearly dividend from one company exceeds ₹5,000.', kn: 'ಬ್ಯಾಂಕ್ ಜಮೆ ಮತ್ತು TDS: ಲಾಭಾಂಶ ನೇರವಾಗಿ ನಿಮ್ಮ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಜಮೆಯಾಗುತ್ತದೆ. ಒಂದೇ ಕಂಪನಿಯಿಂದ ವಾರ್ಷಿಕ ₹5,000 ಮೀರಿದರೆ 10% TDS ಕಡಿತವಾಗುತ್ತದೆ.' },
+        { en: 'Slab-Rate Taxation: In India, dividends are added to your annual income and taxed at your income tax slab rate.', kn: 'ತೆರಿಗೆ ಸ್ಲ್ಯಾಬ್: ಭಾರತದಲ್ಲಿ ಲಾಭಾಂಶವು ನಿಮ್ಮ ವಾರ್ಷಿಕ ಆದಾಯಕ್ಕೆ ಸೇರಿ ನಿಮ್ಮ ಆದಾಯ ತೆರಿಗೆ ಸ್ಲ್ಯಾಬ್ ಪ್ರಕಾರ ತೆರಿಗೆಗೆ ಒಳಪಡುತ್ತದೆ.' },
+        { en: 'True Diversification: Owning 5 different Indian private banks is sector concentration, not diversification.', kn: 'ನಿಜವಾದ ವೈವಿಧ್ಯೀಕರಣ: 5 ಬೇರೆ ಬೇರೆ ಖಾಸಗಿ ಬ್ಯಾಂಕ್ ಷೇರುಗಳನ್ನು ಹೊಂದುವುದು ವೈವಿಧ್ಯೀಕರಣವಲ್ಲ—ಅದು ಒಂದೇ ವಲಯದ ಕೇಂದ್ರೀಕರಣ.' },
+      ],
+    },
+    workedExample: {
+      caption: {
+        en: 'Illustrative drawdown recovery math (no stock recommendations)',
+        kn: 'ವಿವರಣಾತ್ಮಕ ಕುಸಿತ ಮತ್ತು ಚೇತರಿಕೆ ಗಣಿತ',
+      },
+      headers: [
+        { en: 'Starting Value', kn: 'ಆರಂಭಿಕ ಮೌಲ್ಯ' },
+        { en: 'Drawdown %', kn: 'ಕುಸಿತ %' },
+        { en: 'Value After Drop', kn: 'ಕುಸಿತದ ನಂತರದ ಮೌಲ್ಯ' },
+        { en: 'Gain Needed to Recover', kn: 'ಚೇತರಿಸಿಕೊಳ್ಳಲು ಬೇಕಾದ ಏರಿಕೆ' },
+      ],
+      rows: [
+        [{ en: '₹1,00,000', kn: '₹1,00,000' }, { en: '−10%', kn: '−10%' }, { en: '₹90,000', kn: '₹90,000' }, { en: '+11.1%', kn: '+11.1%' }],
+        [{ en: '₹1,00,000', kn: '₹1,00,000' }, { en: '−25%', kn: '−25%' }, { en: '₹75,000', kn: '₹75,000' }, { en: '+33.3%', kn: '+33.3%' }],
+        [{ en: '₹1,00,000', kn: '₹1,00,000' }, { en: '−50%', kn: '−50%' }, { en: '₹50,000', kn: '₹50,000' }, { en: '+100.0%', kn: '+100.0%' }],
+        [{ en: '₹1,00,000', kn: '₹1,00,000' }, { en: '−80%', kn: '−80%' }, { en: '₹20,000', kn: '₹20,000' }, { en: '+400.0%', kn: '+400.0%' }],
+      ],
+      note: {
+        en: 'Pure arithmetic example: avoiding deep 50–80% single-stock crashes saves years of compounding.',
+        kn: 'ಶುದ್ಧ ಗಣಿತದ ಉದಾಹರಣೆ: ಒಂದೇ ಷೇರಿನ 50–80% ದೊಡ್ಡ ಕುಸಿತವನ್ನು ತಪ್ಪಿಸುವುದು ಹಲವು ವರ್ಷಗಳ ಚಕ್ರಬಡ್ಡಿಯನ್ನು ಉಳಿಸುತ್ತದೆ.',
+      },
+    },
+    stepByStep: [
+      { step: 1, title: { en: 'Audit sector weights quarterly', kn: 'ಪ್ರತಿ 3 ತಿಂಗಳಿಗೊಮ್ಮೆ ವಲಯದ ಪಾಲು ಪರಿಶೀಲಿಸಿ' }, detail: { en: 'Check whether banks, IT, pharma, or any single sector exceeds 30–35% of your equity holdings.', kn: 'ಬ್ಯಾಂಕಿಂಗ್, IT ಅಥವಾ ಯಾವುದೇ ಒಂದೇ ವಲಯವು ನಿಮ್ಮ ಒಟ್ಟು ಹೂಡಿಕೆಯ 30–35% ಮೀರುತ್ತಿದೆಯೇ ಎಂದು ನೋಡಿ.' } },
+      { step: 2, title: { en: 'Calculate yield using current price', kn: 'ಪ್ರಸ್ತುತ ಬೆಲೆಯಲ್ಲಿ ಇಳುವರಿ ಲೆಕ್ಕಹಾಕಿ' }, detail: { en: 'Divide annual dividend per share by today’s share price to compare against FD/debt yields.', kn: 'ವಾರ್ಷಿಕ ಪ್ರತಿ ಷೇರು ಲಾಭಾಂಶವನ್ನು ಇಂದಿನ ಬೆಲೆಯಿಂದ ಭಾಗಿಸಿ FD ದರದೊಂದಿಗೆ ಹೋಲಿಸಿ.' } },
+      { step: 3, title: { en: 'Check dividend sustainability', kn: 'ಲಾಭಾಂಶದ ನಿರಂತರತೆ ಪರಿಶೀಲಿಸಿ' }, detail: { en: 'Ensure dividends are paid from real operating cash flow rather than debt or one-time asset sales.', kn: 'ಕಂಪನಿಯು ಸಾಲದಿಂದಲ್ಲದೆ ನಿಜವಾದ ನಗದು ಲಾಭದಿಂದ ಲಾಭಾಂಶ ನೀಡುತ್ತಿದೆಯೇ ಎಂದು ದೃಢಪಡಿಸಿ.' } },
+    ],
+    commonMistakes: [
+      { mistake: { en: 'Chasing a 12% “value-trap” dividend yield blindly', kn: '12% ಅಧಿಕ ಲಾಭಾಂಶ ಇಳುವರಿ ನೋಡಿ ಕುರುಡಾಗಿ ಖರೀದಿಸುವುದು' }, cost: { en: 'Illustrative cost: Yield often looks huge simply because the stock crashed on failing profits and cuts the dividend next year.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಲಾಭ ಕುಸಿದು ಷೇರು ಬೆಲೆ ಬಿದ್ದಿರುವುದರಿಂದ ಇಳುವರಿ ಹೆಚ್ಚಾಗಿ ಕಾಣಬಹುದು; ಮುಂದಿನ ವರ್ಷ ಲಾಭಾಂಶ ಕಡಿತವಾಗಬಹುದು.' }, fix: { en: 'Always check multi-year profit trends and payout ratio before buying.', kn: 'ಖರೀದಿಸುವ ಮೊದಲು ಕಳೆದ ಹಲವು ವರ್ಷಗಳ ಲಾಭ ಮತ್ತು ಪೇಔಟ್ ಅನುಪಾತ ಪರಿಶೀಲಿಸಿ.' } },
+      { mistake: { en: 'Over-diversifying across 60+ tiny stocks you cannot track', kn: 'ನಿಯಂತ್ರಿಸಲಾಗದ 60+ ಸಣ್ಣ ಷೇರುಗಳಲ್ಲಿ ಹಣ ಚದುರಿಸುವುದು' }, cost: { en: 'Illustrative cost: Heavy monitoring stress and tracking error with no real advantage over one low-cost index fund.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಗಮನಹರಿಸಲು ಕಷ್ಟವಾಗುತ್ತದೆ ಮತ್ತು ಕಡಿಮೆ ಶುಲ್ಕದ ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ಗಿಂತ ಉತ್ತಮ ಫಲಿತಾಂಶ ಸಿಗುವುದಿಲ್ಲ.' }, fix: { en: 'Keep core money in broad index funds or a focused 12–20 stock basket.', kn: 'ಮುಖ್ಯ ಹಣವನ್ನು ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ನಲ್ಲಿ ಅಥವಾ ಅರ್ಥವಾಗುವ 12–20 ಷೇರುಗಳಲ್ಲಿ ಇಡಿ.' } },
+    ],
+    riskFirst: {
+      headline: { en: 'Dividends are never guaranteed—boards can reduce or pause them anytime.', kn: 'ಲಾಭಾಂಶ ಎಂದಿಗೂ ಖಚಿತವಲ್ಲ—ಕಂಪನಿ ಅದನ್ನು ಯಾವಾಗ ಬೇಕಾದರೂ ಕಡಿಮೆ ಮಾಡಬಹುದು.' },
+      warnings: [
+        { en: 'Unlike bank FDs, equity dividends stop during weak economic cycles.', kn: 'ಬ್ಯಾಂಕ್ FD ಯಂತೆ ಅಲ್ಲದೆ, ಆರ್ಥಿಕ ಹಿಂಜರಿತದಲ್ಲಿ ಲಾಭಾಂಶ ನಿಲ್ಲಬಹುದು.' },
+        { en: 'Selling out of panic at a −40% drawdown permanently locks in paper losses.', kn: '−40% ಕುಸಿತದಲ್ಲಿ ಗಾಬರಿಯಿಂದ ಮಾರಾಟ ಮಾಡಿದರೆ ತಾತ್ಕಾಲಿಕ ನಷ್ಟ ಶಾಶ್ವತವಾಗುತ್ತದೆ.' },
+      ],
+    },
+    checklist: [
+      { en: 'No single stock takes more than 10–15% of my planned equity portfolio.', kn: 'ಯಾವುದೇ ಒಂದೇ ಷೇರು ನನ್ನ ಪೋರ್ಟ್‌ಫೋಲಿಯೊದ 10–15% ಮೀರುವುದಿಲ್ಲ.' },
+      { en: 'I know dividends are taxed at my slab rate in India.', kn: 'ಭಾರತದಲ್ಲಿ ಲಾಭಾಂಶಕ್ಕೆ ನನ್ನ ತೆರಿಗೆ ಸ್ಲ್ಯಾಬ್ ಪ್ರಕಾರ ತೆರಿಗೆ ಬೀಳುತ್ತದೆ ಎಂದು ತಿಳಿದಿದೆ.' },
+      { en: 'I understand why a 50% fall requires a 100% recovery gain.', kn: '50% ಕುಸಿತದಿಂದ ಚೇತರಿಸಿಕೊಳ್ಳಲು 100% ಏರಿಕೆ ಬೇಕು ಎಂದು ತಿಳಿದಿದೆ.' },
+    ],
+    glossaryTermIds: ['diversification', 'dividend', 'dividend-yield', 'drawdown'],
+    quiz: [
+      {
+        id: 'd-q1',
+        question: { en: 'If a ₹1,00,000 portfolio drops 50% to ₹50,000, what percentage gain is needed to return to ₹1,00,000?', kn: '₹1,00,000 ಹೂಡಿಕೆಯು 50% ಕುಸಿದು ₹50,000 ಆದರೆ, ಮರಳಿ ₹1,00,000 ಆಗಲು ಎಷ್ಟು % ಏರಿಕೆ ಬೇಕು?' },
+        options: [
+          { en: '50%', kn: '50%' },
+          { en: '75%', kn: '75%' },
+          { en: '100%', kn: '100%' },
+          { en: '150%', kn: '150%' },
+        ],
+        correctIndex: 2,
+        explanation: { en: '₹50,000 must double (+₹50,000, or +100%) to get back to ₹1,00,000.', kn: '₹50,000 ದ್ವಿಗುಣಗೊಂಡಾಗಲೇ (+100%) ಮರಳಿ ₹1,00,000 ತಲುಪುತ್ತದೆ.' },
+      },
+      {
+        id: 'd-q2',
+        question: { en: 'A stock trades at ₹250 and pays ₹10 annual dividend per share. What is its dividend yield?', kn: '₹250 ಬೆಲೆಯ ಷೇರು ವಾರ್ಷಿಕ ₹10 ಲಾಭಾಂಶ ನೀಡಿದರೆ ಲಾಭಾಂಶ ಇಳುವರಿ ಎಷ್ಟು?' },
+        options: [
+          { en: '2.5%', kn: '2.5%' },
+          { en: '4.0%', kn: '4.0%' },
+          { en: '10.0%', kn: '10.0%' },
+          { en: '25.0%', kn: '25.0%' },
+        ],
+        correctIndex: 1,
+        explanation: { en: 'Dividend Yield = (₹10 ÷ ₹250) × 100 = 4.0%.', kn: 'ಲಾಭಾಂಶ ಇಳುವರಿ = (₹10 ÷ ₹250) × 100 = 4.0%.' },
+      },
+      {
+        id: 'd-q3',
+        question: { en: 'Which of the following represents true diversification?', kn: 'ಕೆಳಗಿನವುಗಳಲ್ಲಿ ಯಾವುದು ನಿಜವಾದ ವೈವಿಧ್ಯೀಕರಣ?' },
+        options: [
+          { en: 'Owning 5 different Indian private-sector bank stocks', kn: '5 ಬೇರೆ ಬೇರೆ ಖಾಸಗಿ ಬ್ಯಾಂಕ್ ಷೇರುಗಳನ್ನು ಹೊಂದುವುದು' },
+          { en: 'Splitting across IT, healthcare, banking, consumer goods, and debt', kn: 'IT, ಆರೋಗ್ಯ, ಬ್ಯಾಂಕಿಂಗ್, ಗ್ರಾಹಕ ವಸ್ತು ಮತ್ತು ಬಾಂಡ್‌ಗಳಲ್ಲಿ ಹಂಚುವುದು' },
+          { en: 'Putting 100% into one friend’s favorite stock', kn: 'ಸ್ನೇಹಿತರು ಹೇಳಿದ ಒಂದೇ ಷೇರಿನಲ್ಲಿ 100% ಹೂಡುವುದು' },
+          { en: 'Holding cash inside 4 different savings accounts only', kn: '4 ಬ್ಯಾಂಕ್ ಖಾತೆಗಳಲ್ಲಿ ಕೇವಲ ನಗದು ಇಡುವುದು' },
+        ],
+        correctIndex: 1,
+        explanation: { en: 'True diversification spreads money across sectors and asset classes that react differently to economic news.', kn: 'ವಿಭಿನ್ನ ವಲಯಗಳು ಮತ್ತು ಆಸ್ತಿ ವರ್ಗಗಳಲ್ಲಿ ಹಣ ಹಂಚುವುದೇ ನಿಜವಾದ ವೈವಿಧ್ಯೀಕರಣ.' },
+      },
+    ],
+    sources: [
+      { label: { en: 'SEBI Investor Education — Risk & Diversification', kn: 'SEBI ಹೂಡಿಕೆದಾರರ ಶಿಕ್ಷಣ — ಅಪಾಯ ನಿರ್ವಹಣೆ' }, url: 'https://investor.sebi.gov.in', publisher: 'SEBI' },
+      { label: { en: 'NSE India — Investor Guides', kn: 'NSE — ಹೂಡಿಕೆದಾರರ ಮಾರ್ಗದರ್ಶಿ' }, url: 'https://www.nseindia.com/learn', publisher: 'NSE' },
+    ],
+  },
+  {
+    letter: 'E',
+    slug: 'equity-earnings-etfs',
+    status: 'complete',
+    readMinutes: 9,
+    level: 'beginner',
+    title: {
+      en: 'Equity, Earnings & ETFs',
+      kn: 'ಈಕ್ವಿಟಿ, ಗಳಿಕೆ ಮತ್ತು ETF ಗಳು',
+    },
+    subtitle: {
+      en: 'How fractional business ownership, EPS growth, and low-cost index ETFs power long-term wealth creation.',
+      kn: 'ವ್ಯಾಪಾರದ ಪಾಲುದಾರಿಕೆ, EPS ಬೆಳವಣಿಗೆ ಮತ್ತು ಕಡಿಮೆ ವೆಚ್ಚದ ಇಂಡೆಕ್ಸ್ ETF ಗಳು ದೀರ್ಘಕಾಲೀನ ಸಂಪತ್ತನ್ನು ಹೇಗೆ ನಿರ್ಮಿಸುತ್ತವೆ.',
+    },
+    syllabusPoints: [
+      { en: 'What equity ownership legally represents on NSE/BSE', kn: 'NSE/BSE ನಲ್ಲಿ ಈಕ್ವಿಟಿ ಮಾಲೀಕತ್ವದ ನಿಜವಾದ ಅರ್ಥ' },
+      { en: 'Earnings Per Share (EPS) and why price follows profit', kn: 'ಪ್ರತಿ ಷೇರು ಗಳಿಕೆ (EPS) ಮತ್ತು ಬೆಲೆ-ಲಾಭದ ಸಂಬಂಧ' },
+      { en: 'ETFs vs Index Mutual Funds vs picking individual stocks', kn: 'ETF vs ಇಂಡೆಕ್ಸ್ ಮ್ಯೂಚುವಲ್ ಫಂಡ್ vs ವೈಯಕ್ತಿಕ ಷೇರುಗಳು' },
+    ],
+    concept: {
+      summary: {
+        en: 'Buying equity makes you a part-owner of a real business. Over years, share prices track Earnings Per Share (EPS). ETFs let you buy an entire index cleanly in one trade.',
+        kn: 'ಈಕ್ವಿಟಿ ಖರೀದಿಸಿದರೆ ನೀವು ನಿಜವಾದ ವ್ಯಾಪಾರದ ಪಾಲುದಾರರಾಗುತ್ತೀರಿ. ವರ್ಷಗಳು ಕಳೆದಂತೆ ಷೇರು ಬೆಲೆಗಳು EPS ಅನ್ನು ಅನುಸರಿಸುತ್ತವೆ. ETF ಮೂಲಕ ಇಡೀ ಸೂಚ್ಯಂಕವನ್ನು ಒಂದೇ ಬಾರಿ ಖರೀದಿಸಬಹುದು.',
+      },
+      paragraphs: [
+        {
+          en: 'Forget flickering ticker colors for a moment: a share represents legal residual ownership of a company after lenders and suppliers are paid. If the company earns more profit per share every year (higher EPS), its intrinsic value rises over time.',
+          kn: 'ಪರದೆಯ ಮೇಲೆ ಮಿನುಗುವ ಬಣ್ಣಗಳನ್ನು ಮರೆತು ನೋಡಿ: ಷೇರು ಎಂದರೆ ಸಾಲಗಾರರಿಗೆ ಪಾವತಿಸಿದ ನಂತರ ಉಳಿಯುವ ಕಂಪನಿಯ ನಿಜವಾದ ಮಾಲೀಕತ್ವ. ಪ್ರತಿ ವರ್ಷ ಕಂಪನಿಯ ಪ್ರತಿ ಷೇರು ಗಳಿಕೆ (EPS) ಬೆಳೆದಂತೆ ಅದರ ಮೌಲ್ಯವೂ ಹೆಚ್ಚುತ್ತದೆ.',
+        },
+        {
+          en: 'An Exchange Traded Fund (ETF) tracks a basket like Nifty 50 or Gold and trades on NSE/BSE just like a stock. Compared with active funds charging 1.0–1.5% annual expense ratios, broad index ETFs often charge 0.05–0.20%, letting compounding keep more of your return.',
+          kn: 'ಎಕ್ಸ್‌ಚೇಂಜ್ ಟ್ರೇಡೆಡ್ ಫಂಡ್ (ETF) ನಿಫ್ಟಿ 50 ಅಥವಾ ಚಿನ್ನದಂತಹ ಗುಂಪನ್ನು ಅನುಸರಿಸಿ ಷೇರಿನಂತೆಯೇ NSE/BSE ನಲ್ಲಿ ವಹಿವಾಟಾಗುತ್ತದೆ. ಸಕ್ರಿಯ ನಿಧಿಗಳಿಗಿಂತ ETF ಗಳ ವಾರ್ಷಿಕ ವೆಚ್ಚ ಅನುಪಾತ (Expense Ratio) ತುಂಬಾ ಕಡಿಮೆ ಇರುತ್ತದೆ.',
+        },
+      ],
+      keyTakeaway: {
+        en: 'If you lack time to study annual reports, a low-cost Nifty 50 index fund or liquid ETF captures India’s top 50 businesses automatically.',
+        kn: 'ವಾರ್ಷಿಕ ವರದಿಗಳನ್ನು ಓದಲು ಸಮಯವಿಲ್ಲದಿದ್ದರೆ, ಕಡಿಮೆ ಶುಲ್ಕದ ನಿಫ್ಟಿ 50 ಇಂಡೆಕ್ಸ್ ಫಂಡ್ ಅಥವಾ ETF ಭಾರತದ ಅಗ್ರ 50 ಕಂಪನಿಗಳಲ್ಲಿ ಸುಲಭವಾಗಿ ಹೂಡಿಕೆ ಮಾಡುತ್ತದೆ.',
+      },
+    },
+    indianMechanics: {
+      summary: {
+        en: 'ETFs require a Demat account and trade during live market hours (9:15 AM–3:30 PM); watch iNAV and liquidity closely.',
+        kn: 'ETF ಖರೀದಿಗೆ ಡಿಮ್ಯಾಟ್ ಖಾತೆ ಅಗತ್ಯ ಮತ್ತು ಬೆಳಿಗ್ಗೆ 9:15–3:30 ರವರೆಗೆ ವಹಿವಾಟಾಗುತ್ತದೆ; iNAV ಮತ್ತು ದ್ರವ್ಯತೆ ಗಮನಿಸಿ.',
+      },
+      points: [
+        { en: 'Use Limit Orders on ETFs: Market orders on thinly traded ETFs can fill 1–3% above the true iNAV (indicative Net Asset Value).', kn: 'ETF ಗೆ ಲಿಮಿಟ್ ಆದೇಶ ಬಳಸಿ: ಕಡಿಮೆ ವಹಿವಾಟು ಇರುವ ETF ಗಳಲ್ಲಿ ಮಾರುಕಟ್ಟೆ ಆದೇಶ ನೀಡಿದರೆ ನಿಜವಾದ iNAV ಗಿಂತ 1–3% ಹೆಚ್ಚು ಬೆಲೆ ಬೀಳಬಹುದು.' },
+        { en: 'Tracking Error: Even identical Nifty 50 ETFs differ slightly from the index due to cash drag and expense ratios.', kn: 'ಟ್ರ್ಯಾಕಿಂಗ್ ಎರರ್: ವೆಚ್ಚ ಅನುಪಾತ ಮತ್ತು ನಗದು ಮೀಸಲಿನಿಂದಾಗಿ ETF ರಿಟರ್ನ್ ಸೂಚ್ಯಂಕಕ್ಕಿಂತ ಸ್ವಲ್ಪ ಭಿನ್ನವಾಗಿರಬಹುದು.' },
+        { en: 'Index Fund vs ETF: For automated monthly SIPs without checking bid-ask spreads, Direct Index Mutual Funds are often simpler for beginners.', kn: 'ಇಂಡೆಕ್ಸ್ ಫಂಡ್ vs ETF: ಪ್ರತಿ ತಿಂಗಳು SIP ಮಾಡುವ ಹೊಸಬರಿಗೆ ಬಿಡ್-ಆಸ್ಕ್ ಚಿಂತೆ ಇಲ್ಲದ ಡೈರೆಕ್ಟ್ ಇಂಡೆಕ್ಸ್ ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ಹೆಚ್ಚು ಸರಳ.' },
+      ],
+    },
+    workedExample: {
+      caption: {
+        en: 'Illustrative EPS growth and 10-year fee drag comparison',
+        kn: 'ವಿವರಣಾತ್ಮಕ EPS ಮತ್ತು ವೆಚ್ಚ ಅನುಪಾತದ (Expense Ratio) ಹೋಲಿಕೆ',
+      },
+      headers: [
+        { en: 'Metric', kn: 'ಅಂಶ' },
+        { en: 'Formula / Assumption', kn: 'ಸೂತ್ರ / ಊಹೆ' },
+        { en: 'Result (Illustrative)', kn: 'ಫಲಿತಾಂಶ (ಉದಾಹರಣೆ)' },
+        { en: 'Why It Matters', kn: 'ಏಕೆ ಮುಖ್ಯ?' },
+      ],
+      rows: [
+        [{ en: 'Company EPS', kn: 'ಕಂಪನಿಯ EPS' }, { en: '₹100 Cr profit ÷ 5 Cr shares', kn: '₹100 ಕೋಟಿ ಲಾಭ ÷ 5 ಕೋಟಿ ಷೇರು' }, { en: '₹20 / share', kn: '₹20 / ಷೇರು' }, { en: 'Measures profit earned per share', kn: 'ಪ್ರತಿ ಷೇರಿನ ಲಾಭ ತೋರಿಸುತ್ತದೆ' }],
+        [{ en: '0.10% Index Fund Fee', kn: '0.10% ಇಂಡೆಕ್ಸ್ ಶುಲ್ಕ' }, { en: '₹5,000/mo SIP · 20 yr · 12% gross', kn: '₹5,000/ತಿಂ · 20 ವರ್ಷ · 12%' }, { en: '~₹45.4 Lakh', kn: '~₹45.4 ಲಕ್ಷ' }, { en: 'Keeps compounding intact', kn: 'ಚಕ್ರಬಡ್ಡಿ ಶಕ್ತಿ ಉಳಿಯುತ್ತದೆ' }],
+        [{ en: '1.50% High-Fee Fund', kn: '1.50% ಅಧಿಕ ಶುಲ್ಕ ನಿಧಿ' }, { en: '₹5,000/mo SIP · 20 yr · 12% gross', kn: '₹5,000/ತಿಂ · 20 ವರ್ಷ · 12%' }, { en: '~₹38.0 Lakh', kn: '~₹38.0 ಲಕ್ಷ' }, { en: '~₹7.4 Lakh lost solely to fees', kn: '~₹7.4 ಲಕ್ಷ ಕೇವಲ ಶುಲ್ಕದಲ್ಲಿ ನಷ್ಟ' }],
+      ],
+      note: {
+        en: 'Illustrative math only—gross returns are not guaranteed and actual tax rules apply.',
+        kn: 'ಕೇವಲ ಗಣಿತದ ಉದಾಹರಣೆ—ಖಚಿತ ಲಾಭದ ಭರವಸೆ ಇಲ್ಲ.',
+      },
+    },
+    stepByStep: [
+      { step: 1, title: { en: 'Track diluted EPS over 5 years', kn: '5 ವರ್ಷಗಳ EPS ಬೆಳವಣಿಗೆ ಗಮನಿಸಿ' }, detail: { en: 'One strong quarter can be luck; rising EPS across 5 years reflects real business strength.', kn: 'ಒಂದು ತ್ರೈಮಾಸಿಕದ ಲಾಭ ಅದೃಷ್ಟವಿರಬಹುದು; 5 ವರ್ಷಗಳ ನಿರಂತರ EPS ಬೆಳವಣಿಗೆ ವ್ಯಾಪಾರದ ಶಕ್ತಿಯನ್ನು ತೋರಿಸುತ್ತದೆ.' } },
+      { step: 2, title: { en: 'Check ETF volume and iNAV before ordering', kn: 'ಆದೇಶದ ಮೊದಲು ETF ವಾಲ್ಯೂಮ್ ಮತ್ತು iNAV ನೋಡಿ' }, detail: { en: 'Always verify the live iNAV published by the AMC on NSE/BSE or its website.', kn: 'NSE/BSE ಅಥವಾ AMC ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಲೈವ್ iNAV ಬೆಲೆಯನ್ನು ದೃಢೀಕರಿಸಿ.' } },
+      { step: 3, title: { en: 'Compare expense ratio & tracking difference', kn: 'ವೆಚ್ಚ ಅನುಪಾತ ಮತ್ತು ಟ್ರ್ಯಾಕಿಂಗ್ ವ್ಯತ್ಯಾಸ ಹೋಲಿಸಿ' }, detail: { en: 'Lower ongoing costs compound silently in your favor every single year.', kn: 'ಕಡಿಮೆ ವಾರ್ಷಿಕ ವೆಚ್ಚ ಪ್ರತಿ ವರ್ಷ ನಿಮ್ಮ ಲಾಭವನ್ನು ಹೆಚ್ಚಿಸುತ್ತದೆ.' } },
+    ],
+    commonMistakes: [
+      { mistake: { en: 'Placing market orders on illiquid ETFs at 9:15 AM open', kn: '9:15ಕ್ಕೆ ಕಡಿಮೆ ವಹಿವಾಟಿನ ETF ಮೇಲೆ ಮಾರುಕಟ್ಟೆ ಆದೇಶ ನೀಡುವುದು' }, cost: { en: 'Illustrative cost: Paying ₹215 for units worth ₹205 iNAV locks in an instant 5% loss.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ₹205 ಮೌಲ್ಯದ ಘಟಕಕ್ಕೆ ₹215 ನೀಡಿದರೆ ತಕ್ಷಣ 5% ನಷ್ಟ.' }, fix: { en: 'Wait until 9:30 AM+ and always place a Limit order near iNAV.', kn: '9:30ರ ನಂತರವೇ iNAV ಹತ್ತಿರ ಲಿಮಿಟ್ ಆದೇಶ ನೀಡಿ.' } },
+      { mistake: { en: 'Ignoring share dilution when reading net profit', kn: 'ಒಟ್ಟು ಲಾಭ ನೋಡುವಾಗ ಹೊಸ ಷೇರು ವಿತರಣೆಯನ್ನು (Dilution) ಮರೆಯುವುದು' }, cost: { en: 'Illustrative cost: Total profit may rise 20%, but if share count jumps 30%, EPS actually falls.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಲಾಭ 20% ಏರಿದರೂ, ಷೇರು ಸಂಖ್ಯೆ 30% ಹೆಚ್ಚಾದರೆ EPS ಕುಸಿಯುತ್ತದೆ.' }, fix: { en: 'Track Earnings Per Share (EPS), not headline net profit alone.', kn: 'ಕೇವಲ ಒಟ್ಟು ಲಾಭವಲ್ಲ, ಪ್ರತಿ ಷೇರು ಗಳಿಕೆ (EPS) ನೋಡಿ.' } },
+    ],
+    riskFirst: {
+      headline: { en: 'ETFs still carry full equity market risk—they eliminate single-stock risk, not market crashes.', kn: 'ETF ಗಳಿಗೂ ಮಾರುಕಟ್ಟೆ ಕುಸಿತದ ಅಪಾಯವಿರುತ್ತದೆ—ಅವು ಒಂದೇ ಕಂಪನಿಯ ಅಪಾಯವನ್ನು ಮಾತ್ರ ತಗ್ಗಿಸುತ್ತವೆ.' },
+      warnings: [
+        { en: 'A Nifty 50 ETF can fall 30–40% during severe economic downturns.', kn: 'ತೀವ್ರ ಆರ್ಥಿಕ ಕುಸಿತದಲ್ಲಿ ನಿಫ್ಟಿ 50 ETF ಸಹ 30–40% ಇಳಿಯಬಹುದು.' },
+        { en: 'Thematic or sectoral ETFs (e.g., PSU Bank, Smallcap) swing far harder than broad index ETFs.', kn: 'ವಲಯ ಆಧಾರಿತ ETF ಗಳು ವಿಶಾಲ ಸೂಚ್ಯಂಕ ETF ಗಿಂತ ಹೆಚ್ಚು ಏರಿಳಿತ ಹೊಂದಿರುತ್ತವೆ.' },
+      ],
+    },
+    checklist: [
+      { en: 'I can calculate EPS from Net Profit and share count.', kn: 'ನಿವ್ವಳ ಲಾಭ ಮತ್ತು ಷೇರು ಸಂಖ್ಯೆಯಿಂದ EPS ಲೆಕ್ಕಹಾಕಬಲ್ಲೆ.' },
+      { en: 'I check iNAV and use Limit orders when buying ETFs.', kn: 'ETF ಖರೀದಿಸುವಾಗ iNAV ಪರಿಶೀಲಿಸಿ ಲಿಮಿಟ್ ಆದೇಶ ಬಳಸುತ್ತೇನೆ.' },
+      { en: 'I understand how lower expense ratios save lakhs over 20 years.', kn: 'ಕಡಿಮೆ ವೆಚ್ಚ ಅನುಪಾತ ದೀರ್ಘಾವಧಿಯಲ್ಲಿ ಲಕ್ಷಾಂತರ ಉಳಿಸುತ್ತದೆ ಎಂದು ತಿಳಿದಿದೆ.' },
+    ],
+    glossaryTermIds: ['equity', 'eps', 'etf', 'expense-ratio'],
+    quiz: [
+      {
+        id: 'e-q1',
+        question: { en: 'A company earns ₹100 Cr net profit with 5 Cr outstanding shares. What is its EPS?', kn: 'ಒಂದು ಕಂಪನಿಗೆ ₹100 ಕೋಟಿ ನಿವ್ವಳ ಲಾಭ ಮತ್ತು 5 ಕೋಟಿ ಷೇರುಗಳಿದ್ದರೆ EPS ಎಷ್ಟು?' },
+        options: [
+          { en: '₹5', kn: '₹5' },
+          { en: '₹20', kn: '₹20' },
+          { en: '₹50', kn: '₹50' },
+          { en: '₹200', kn: '₹200' },
+        ],
+        correctIndex: 1,
+        explanation: { en: 'EPS = Net Profit ÷ Total Shares = ₹100 Cr ÷ 5 Cr = ₹20 per share.', kn: 'EPS = ನಿವ್ವಳ ಲಾಭ ÷ ಒಟ್ಟು ಷೇರುಗಳು = ₹100 ÷ 5 = ₹20.' },
+      },
+      {
+        id: 'e-q2',
+        question: { en: 'Why should beginners place Limit orders when buying ETFs on NSE/BSE?', kn: 'NSE/BSE ನಲ್ಲಿ ETF ಖರೀದಿಸುವಾಗ ಲಿಮಿಟ್ ಆದೇಶ ಏಕೆ ಬಳಸಬೇಕು?' },
+        options: [
+          { en: 'To avoid paying far above the live iNAV due to wide bid-ask spreads', kn: 'ಬಿಡ್-ಆಸ್ಕ್ ಅಂತರದಿಂದ ಲೈವ್ iNAV ಗಿಂತ ಹೆಚ್ಚು ಬೆಲೆ ಪಾವತಿಸುವುದನ್ನು ತಡೆಯಲು' },
+          { en: 'To skip paying STT', kn: 'STT ತೆರಿಗೆ ತಪ್ಪಿಸಲು' },
+          { en: 'To guarantee daily dividends', kn: 'ದೈನಂದಿನ ಲಾಭಾಂಶ ಪಡೆಯಲು' },
+          { en: 'Market orders are banned on NSE', kn: 'ಮಾರುಕಟ್ಟೆ ಆದೇಶ ನಿಷೇಧಿಸಿರುವುದರಿಂದ' },
+        ],
+        correctIndex: 0,
+        explanation: { en: 'Limit orders protect you from poor fills when an ETF is thinly traded.', kn: 'ಕಡಿಮೆ ದ್ರವ್ಯತೆಯ ಸಮಯದಲ್ಲಿ ಹೆಚ್ಚಿನ ಬೆಲೆಗೆ ಖರೀದಿಯಾಗದಂತೆ ಲಿಮಿಟ್ ಆದೇಶ ರಕ್ಷಿಸುತ್ತದೆ.' },
+      },
+      {
+        id: 'e-q3',
+        question: { en: 'Which order of costs is generally lowest for long-term index investing?', kn: 'ದೀರ್ಘಕಾಲೀನ ಇಂಡೆಕ್ಸ್ ಹೂಡಿಕೆಗೆ ಯಾವುದು ಸಾಮಾನ್ಯವಾಗಿ ಕಡಿಮೆ ವೆಚ್ಚದ್ದಾಗಿದೆ?' },
+        options: [
+          { en: 'Direct Index Funds / broad Index ETFs', kn: 'ಡೈರೆಕ್ಟ್ ಇಂಡೆಕ್ಸ್ ಫಂಡ್ / ETF' },
+          { en: 'Regular high-commission active funds', kn: 'ಹೆಚ್ಚಿನ ಕಮಿಷನ್ ರೆಗ್ಯುಲರ್ ಫಂಡ್' },
+          { en: 'Daily intraday churning', kn: 'ದೈನಂದಿನ ಇಂಟ್ರಾಡೇ ವ್ಯಾಪಾರ' },
+          { en: 'Paid tip subscription plans', kn: 'ಪಾವತಿಸಿದ ಟಿಪ್ಸ್ ಯೋಜನೆಗಳು' },
+        ],
+        correctIndex: 0,
+        explanation: { en: 'Passive direct index funds and broad ETFs keep expense ratios minimal.', kn: 'ಡೈರೆಕ್ಟ್ ಇಂಡೆಕ್ಸ್ ಫಂಡ್ ಮತ್ತು ETF ಗಳ ವೆಚ್ಚ ಅನುಪಾತ ಕನಿಷ್ಠವಾಗಿರುತ್ತದೆ.' },
+      },
+    ],
+    sources: [
+      { label: { en: 'NSE India — ETFs Overview', kn: 'NSE — ETF ಮಾರ್ಗದರ್ಶಿ' }, url: 'https://www.nseindia.com/market-data/exchange-traded-funds-etf', publisher: 'NSE' },
+      { label: { en: 'SEBI Investor Education — Mutual Funds & ETFs', kn: 'SEBI ಹೂಡಿಕೆದಾರರ ಶಿಕ್ಷಣ' }, url: 'https://investor.sebi.gov.in', publisher: 'SEBI' },
+    ],
+  },
+  {
+    letter: 'F',
+    slug: 'fundamentals-financial-statements',
+    status: 'complete',
+    readMinutes: 10,
+    level: 'intermediate',
+    title: {
+      en: 'Fundamentals & Financial Statements',
+      kn: 'ಮೂಲಭೂತ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಹಣಕಾಸು ವರದಿಗಳು',
+    },
+    subtitle: {
+      en: 'Reading India’s three mandatory company reports: Profit & Loss, Balance Sheet, and Cash Flow Statement.',
+      kn: 'ಭಾರತೀಯ ಕಂಪನಿಗಳ ಮೂರು ಮುಖ್ಯ ವರದಿಗಳಾದ ಲಾಭ-ನಷ್ಟ ಪಟ್ಟಿ, ಬ್ಯಾಲೆನ್ಸ್ ಶೀಟ್ ಮತ್ತು ನಗದು ಹರಿವಿನ ಓದು.',
+    },
+    syllabusPoints: [
+      { en: 'Profit & Loss: Revenue, Operating Margin & Net Profit (PAT)', kn: 'ಲಾಭ-ನಷ್ಟ ಪಟ್ಟಿ: ಆದಾಯ, ಕಾರ್ಯಾಚರಣಾ ಮಾರ್ಜಿನ್ ಮತ್ತು ನಿವ್ವಳ ಲಾಭ' },
+      { en: 'Balance Sheet: Assets, Debt-to-Equity & Equity Reserves', kn: 'ಬ್ಯಾಲೆನ್ಸ್ ಶೀಟ್: ಆಸ್ತಿಗಳು, ಸಾಲ-ಈಕ್ವಿಟಿ ಅನುಪಾತ ಮತ್ತು ಮೀಸಲು' },
+      { en: 'Cash Flow Statement: Why Operating Cash Flow (OCF) validates profit', kn: 'ನಗದು ಹರಿವು: ಕಾರ್ಯಾಚರಣಾ ನಗದು (OCF) ಲಾಭವನ್ನು ಏಕೆ ದೃಢೀಕರಿಸುತ್ತದೆ' },
+    ],
+    concept: {
+      summary: {
+        en: 'Accounting profit is an estimate; cash flow is reality. Cross-checking all three statements exposes weak businesses disguised by flashy headlines.',
+        kn: 'ಲೆಕ್ಕಪತ್ರದ ಲಾಭ ಕೇವಲ ಅಂದಾಜು; ನಗದು ಹರಿವು ನಿಜವಾದ ಚಿತ್ರಣ. ಮೂರು ವರದಿಗಳನ್ನು ಒಟ್ಟಾಗಿ ಪರಿಶೀಲಿಸಿದರೆ ದುರ್ಬಲ ಕಂಪನಿಗಳನ್ನು ಪತ್ತೆಹಚ್ಚಬಹುದು.',
+      },
+      paragraphs: [
+        {
+          en: 'The Profit & Loss (Income) statement covers a period (quarter or year) and tracks sales minus expenses. However, credit sales appear as “profit” even if customers have not paid cash yet.',
+          kn: 'ಲಾಭ-ನಷ್ಟ ಪಟ್ಟಿಯು ಒಂದು ತ್ರೈಮಾಸಿಕ ಅಥವಾ ವರ್ಷದ ಮಾರಾಟ ಮತ್ತು ವೆಚ್ಚಗಳನ್ನು ತೋರಿಸುತ್ತದೆ. ಆದರೆ ಗ್ರಾಹಕರು ಇನ್ನೂ ನಗದು ಪಾವತಿಸದಿದ್ದರೂ ಸಾಲದ ಮಾರಾಟವನ್ನು ಲಾಭವಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ.',
+        },
+        {
+          en: 'The Balance Sheet is a single-date snapshot showing what the company owns (Assets) versus owes (Debt & Liabilities). Finally, the Cash Flow Statement confirms actual rupees entering and leaving the bank account via Operations (OCF), Investing (CapEx), and Financing (Debt/Dividends).',
+          kn: 'ಬ್ಯಾಲೆನ್ಸ್ ಶೀಟ್ ಒಂದು ನಿರ್ದಿಷ್ಟ ದಿನಾಂಕದಂದು ಕಂಪನಿಯ ಆಸ್ತಿ ಮತ್ತು ಸಾಲಗಳ ಚಿತ್ರಣ ನೀಡುತ್ತದೆ. ನಗದು ಹರಿವಿನ ಪಟ್ಟಿಯು ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ನಿಜವಾಗಿ ಬಂದ ಮತ್ತು ಹೊರಹೋದ ಹಣವನ್ನು ತೋರಿಸುತ್ತದೆ.',
+        },
+      ],
+      keyTakeaway: {
+        en: 'Healthy companies convert most of their Net Profit (PAT) into real Operating Cash Flow (OCF) over 3–5 years without piling up excessive debt.',
+        kn: 'ಆರೋಗ್ಯಕರ ಕಂಪನಿಗಳು ಹೆಚ್ಚಿನ ಸಾಲ ಮಾಡದೆ 3–5 ವರ್ಷಗಳಲ್ಲಿ ತಮ್ಮ ನಿವ್ವಳ ಲಾಭವನ್ನು ನಿಜವಾದ ಕಾರ್ಯಾಚರಣಾ ನಗದು ಹರಿವನ್ನಾಗಿ (OCF) ಪರಿವರ್ತಿಸುತ್ತವೆ.',
+      },
+    },
+    indianMechanics: {
+      summary: {
+        en: 'SEBI LODR rules require Indian listed companies to publish verified quarterly results and full annual reports publicly.',
+        kn: 'SEBI ನಿಯಮಗಳಂತೆ ಭಾರತೀಯ ನೋಂದಾಯಿತ ಕಂಪನಿಗಳು ತ್ರೈಮಾಸಿಕ ಫಲಿತಾಂಶ ಮತ್ತು ವಾರ್ಷಿಕ ವರದಿಗಳನ್ನು ಸಾರ್ವಜನಿಕವಾಗಿ ಪ್ರಕಟಿಸಬೇಕು.',
+      },
+      points: [
+        { en: 'Quarterly Deadlines: Listed firms file quarterly results within 45 days of quarter-end (60 days for Q4 audited annual results) on NSE/BSE.', kn: 'ತ್ರೈಮಾಸಿಕ ಗಡುವು: ತ್ರೈಮಾಸಿಕ ಅಂತ್ಯವಾದ 45 ದಿನಗಳಲ್ಲಿ ಫಲಿತಾಂಶಗಳನ್ನು (Q4 ವಾರ್ಷಿಕ ವರದಿ 60 ದಿನಗಳಲ್ಲಿ) NSE/BSE ನಲ್ಲಿ ಸಲ್ಲಿಸಬೇಕು.' },
+        { en: 'Consolidated vs Standalone: Always inspect Consolidated statements to capture all subsidiaries’ debt and earnings.', kn: 'ಕನ್ಸಾಲಿಡೇಟೆಡ್ vs ಸ್ಟ್ಯಾಂಡ್‌ಅಲೋನ್: ಎಲ್ಲಾ ಅಂಗಸಂಸ್ಥೆಗಳ ಸಾಲ ಮತ್ತು ಲಾಭ ನೋಡಲು ಕನ್ಸಾಲಿಡೇಟೆಡ್ ವರದಿಯನ್ನೇ ಓದಿ.' },
+        { en: 'Auditor Report: Read “Emphasis of Matter” and “Qualified Opinion” notes in the Annual Report before trusting profit numbers.', kn: 'ಲೆಕ್ಕಪರಿಶೋಧಕರ ವರದಿ: ಲಾಭ ನಂಬುವ ಮೊದಲು ವಾರ್ಷಿಕ ವರದಿಯಲ್ಲಿನ ಆಡಿಟರ್ ಟಿಪ್ಪಣಿಗಳನ್ನು ಓದಿ.' },
+      ],
+    },
+    workedExample: {
+      caption: {
+        en: 'Comparing two fictional Indian manufacturers (illustrative 3-year totals)',
+        kn: 'ಎರಡು ಕಾಲ್ಪನಿಕ ಕಂಪನಿಗಳ 3 ವರ್ಷಗಳ ಹಣಕಾಸು ಹೋಲಿಕೆ (ಉದಾಹರಣೆ)',
+      },
+      headers: [
+        { en: 'Metric', kn: 'ಅಂಶ' },
+        { en: 'Fictional Firm A', kn: 'ಕಾಲ್ಪನಿಕ ಕಂಪನಿ A' },
+        { en: 'Fictional Firm B', kn: 'ಕಾಲ್ಪನಿಕ ಕಂಪನಿ B' },
+        { en: 'Quality Signal', kn: 'ಗುಣಮಟ್ಟದ ಸಂಕೇತ' },
+      ],
+      rows: [
+        [{ en: '3-Yr Net Profit (PAT)', kn: '3 ವರ್ಷದ ನಿವ್ವಳ ಲಾಭ' }, { en: '₹150 Cr', kn: '₹150 ಕೋಟಿ' }, { en: '₹150 Cr', kn: '₹150 ಕೋಟಿ' }, { en: 'Both look identical on P&L', kn: 'ಲಾಭ-ನಷ್ಟ ಪಟ್ಟಿಯಲ್ಲಿ ಒಂದೇ ರೀತಿ ಕಾಣುತ್ತವೆ' }],
+        [{ en: '3-Yr Operating Cash Flow', kn: '3 ವರ್ಷದ ನಗದು ಹರಿವು (OCF)' }, { en: '₹162 Cr', kn: '₹162 ಕೋಟಿ' }, { en: '₹38 Cr', kn: '₹38 ಕೋಟಿ' }, { en: 'Firm A collects cash; B has receivables risk', kn: 'A ನಗದು ಸಂಗ್ರಹಿಸುತ್ತದೆ; B ಯಲ್ಲಿ ವಸೂಲಾತಿ ಅಪಾಯ' }],
+        [{ en: 'Debt-to-Equity Ratio', kn: 'ಸಾಲ-ಈಕ್ವಿಟಿ ಅನುಪಾತ' }, { en: '0.2x', kn: '0.2x' }, { en: '2.4x', kn: '2.4x' }, { en: 'Firm A has strong cushion; B carries heavy interest burden', kn: 'A ಸುರಕ್ಷಿತ; B ಮೇಲೆ ಹೆಚ್ಚಿನ ಬಡ್ಡಿ ಹೊರೆ' }],
+      ],
+      note: {
+        en: 'Purely fictional comparison illustrating why P&L alone can hide weak cash conversion.',
+        kn: 'ಕೇವಲ ಲಾಭ-ನಷ್ಟ ಪಟ್ಟಿ ಮಾತ್ರ ನೋಡಿದರೆ ನಗದು ಹರಿವಿನ ದೌರ್ಬಲ್ಯ ಹೇಗೆ ಮರೆಯಾಗುತ್ತದೆ ಎಂಬುದರ ಕಾಲ್ಪನಿಕ ಉದಾಹರಣೆ.',
+      },
+    },
+    stepByStep: [
+      { step: 1, title: { en: 'Start with 5-year revenue & margin trend', kn: '5 ವರ್ಷದ ಆದಾಯ ಮತ್ತು ಮಾರ್ಜಿನ್ ನೋಡಿ' }, detail: { en: 'Steady operating margins indicate pricing power better than one-time spikes.', kn: 'ಸ್ಥಿರವಾದ ಮಾರ್ಜಿನ್ ಕಂಪನಿಯ ಬೆಲೆ ನಿಗದಿ ಶಕ್ತಿಯನ್ನು ತೋರಿಸುತ್ತದೆ.' } },
+      { step: 2, title: { en: 'Check Debt-to-Equity on the Balance Sheet', kn: 'ಬ್ಯಾಲೆನ್ಸ್ ಶೀಟ್‌ನಲ್ಲಿ ಸಾಲ-ಈಕ್ವಿಟಿ ನೋಡಿ' }, detail: { en: 'For non-financial companies, lower debt gives freedom during slowdowns.', kn: 'ಬ್ಯಾಂಕ್ ಹೊರತುಪಡಿಸಿ ಇತರ ಕಂಪನಿಗಳಲ್ಲಿ ಕಡಿಮೆ ಸಾಲವಿದ್ದರೆ ಕುಸಿತದಲ್ಲಿ ಸುರಕ್ಷಿತವಾಗಿರುತ್ತವೆ.' } },
+      { step: 3, title: { en: 'Compare cumulative PAT vs OCF', kn: 'ಒಟ್ಟು ಲಾಭ ಮತ್ತು ನಗದು ಹರಿವು (OCF) ಹೋಲಿಸಿ' }, detail: { en: 'If profit climbs every year while OCF stays weak or negative, investigate receivables immediately.', kn: 'ಲಾಭ ಏರುತ್ತಿದ್ದು ನಗದು ಹರಿವು ದುರ್ಬಲವಾಗಿದ್ದರೆ ಬಾಕಿ ವಸೂಲಾತಿಯನ್ನು ಪರಿಶೀಲಿಸಿ.' } },
+    ],
+    commonMistakes: [
+      { mistake: { en: 'Judging a stock solely by one strong quarter’s PAT jump', kn: 'ಒಂದೇ ತ್ರೈಮಾಸಿಕದ ಲಾಭ ಏರಿಕೆಯನ್ನು ನೋಡಿ ಖರೀದಿಸುವುದು' }, cost: { en: 'Illustrative cost: One-off land sales or tax credits inflate profit without repeating next year.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಒಂದು ಬಾರಿಯ ಆಸ್ತಿ ಮಾರಾಟದ ಲಾಭ ಮುಂದಿನ ವರ್ಷ ಪುನರಾವರ್ತನೆಯಾಗುವುದಿಲ್ಲ.' }, fix: { en: 'Strip out “Other Income” and examine multi-year core operating profit.', kn: '“ಇತರೆ ಆದಾಯ”ವನ್ನು ಹೊರತುಪಡಿಸಿ ಮೂಲ ವ್ಯಾಪಾರದ ಲಾಭ ನೋಡಿ.' } },
+      { mistake: { en: 'Reading Standalone numbers for a holding company', kn: 'ಹೋಲ್ಡಿಂಗ್ ಕಂಪನಿಯ ಸ್ಟ್ಯಾಂಡ್‌ಅಲೋನ್ ವರದಿ ಮಾತ್ರ ಓದುವುದು' }, cost: { en: 'Illustrative cost: Hidden debt inside subsidiaries stays invisible on standalone sheets.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಅಂಗಸಂಸ್ಥೆಗಳ ಸಾಲ ಕಣ್ಣಿಗೆ ಕಾಣದೆ ಮರೆಯಾಗುತ್ತದೆ.' }, fix: { en: 'Always switch to Consolidated financials.', kn: 'ಯಾವಾಗಲೂ ಕನ್ಸಾಲಿಡೇಟೆಡ್ ಹಣಕಾಸು ವರದಿಗಳನ್ನೇ ಪರಿಶೀಲಿಸಿ.' } },
+    ],
+    riskFirst: {
+      headline: { en: 'High debt turns ordinary slowdowns into existential crises.', kn: 'ಅತಿಯಾದ ಸಾಲವು ಸಾಮಾನ್ಯ ಆರ್ಥಿಕ ಹಿಂಜರಿತವನ್ನು ದೊಡ್ಡ ಬಿಕ್ಕಟ್ಟಾಗಿ ಬದಲಿಸುತ್ತದೆ.' },
+      warnings: [
+        { en: 'Interest payments must be paid even when factory sales drop sharply.', kn: 'ಮಾರಾಟ ಕುಸಿದರೂ ಬ್ಯಾಂಕ್ ಸಾಲದ ಬಡ್ಡಿಯನ್ನು ತಪ್ಪದೇ ಪಾವತಿಸಬೇಕು.' },
+        { en: 'Watch promoter share pledging—high pledges trigger forced selling during market falls.', kn: 'ಪ್ರವರ್ತಕರ ಷೇರು ಅಡಮಾನ (Pledge) ಹೆಚ್ಚಿದ್ದರೆ ಕುಸಿತದ ವೇಳೆ ಒತ್ತಾಯದ ಮಾರಾಟವಾಗಬಹುದು.' },
+      ],
+    },
+    checklist: [
+      { en: 'I review Consolidated financial statements, not just Standalone.', kn: 'ಸ್ಟ್ಯಾಂಡ್‌ಅಲೋನ್ ಬದಲು ಕನ್ಸಾಲಿಡೇಟೆಡ್ ವರದಿಗಳನ್ನೇ ನೋಡುತ್ತೇನೆ.' },
+      { en: 'I compare cumulative Net Profit against Operating Cash Flow.', kn: 'ನಿವ್ವಳ ಲಾಭವನ್ನು ಕಾರ್ಯಾಚರಣಾ ನಗದು ಹರಿವಿನೊಂದಿಗೆ (OCF) ಹೋಲಿಸುತ್ತೇನೆ.' },
+      { en: 'I check Debt-to-Equity and promoter pledging before investing.', kn: 'ಹೂಡಿಕೆಗೂ ಮುನ್ನ ಸಾಲ-ಈಕ್ವಿಟಿ ಮತ್ತು ಪ್ರವರ್ತಕರ ಅಡಮಾನ ಪರಿಶೀಲಿಸುತ್ತೇನೆ.' },
+    ],
+    glossaryTermIds: ['fundamental-analysis', 'balance-sheet', 'cash-flow', 'profit-loss', 'debt-to-equity', 'free-cash-flow'],
+    quiz: [
+      {
+        id: 'f-q1',
+        question: { en: 'Which financial statement verifies that reported profits actually turned into real bank cash?', kn: 'ವರದಿಯಾದ ಲಾಭ ನಿಜವಾಗಿಯೂ ಬ್ಯಾಂಕ್ ನಗದಾಗಿ ಪರಿವರ್ತನೆಯಾಗಿದೆಯೇ ಎಂದು ಯಾವ ವರದಿ ದೃಢೀಕರಿಸುತ್ತದೆ?' },
+        options: [
+          { en: 'Cash Flow Statement', kn: 'ನಗದು ಹರಿವಿನ ಪಟ್ಟಿ' },
+          { en: 'Company marketing slide', kn: 'ಮಾರ್ಕೆಟಿಂಗ್ ಪ್ರಸ್ತುತಿ' },
+          { en: 'Stock split notice', kn: 'ಸ್ಪ್ಲಿಟ್ ಸೂಚನೆ' },
+          { en: 'Brokerage contract note', kn: 'ಬ್ರೋಕರೇಜ್ ಕಾಂಟ್ರಾಕ್ಟ್ ನೋಟ್' },
+        ],
+        correctIndex: 0,
+        explanation: { en: 'The Cash Flow Statement tracks real rupees entering and exiting from operations, investing, and financing.', kn: 'ನಗದು ಹರಿವಿನ ಪಟ್ಟಿಯು ನಿಜವಾಗಿ ಬಂದ ಮತ್ತು ಹೊರಹೋದ ನಗದನ್ನು ತೋರಿಸುತ್ತದೆ.' },
+      },
+      {
+        id: 'f-q2',
+        question: { en: 'Why should investors prefer Consolidated statements over Standalone statements?', kn: 'ಹೂಡಿಕೆದಾರರು ಸ್ಟ್ಯಾಂಡ್‌ಅಲೋನ್ ಬದಲು ಕನ್ಸಾಲಿಡೇಟೆಡ್ ವರದಿಗಳನ್ನು ಏಕೆ ನೋಡಬೇಕು?' },
+        options: [
+          { en: 'They combine the parent company and all subsidiaries for the full debt/profit picture', kn: 'ಅವು ಪೋಷಕ ಕಂಪನಿ ಮತ್ತು ಎಲ್ಲಾ ಅಂಗಸಂಸ್ಥೆಗಳ ಸಂಪೂರ್ಣ ಸಾಲ-ಲಾಭದ ಚಿತ್ರಣ ನೀಡುತ್ತವೆ' },
+          { en: 'They have smaller font sizes', kn: 'ಅವು ಚಿಕ್ಕದಾಗಿರುತ್ತವೆ' },
+          { en: 'They exclude all taxes', kn: 'ಅವು ತೆರಿಗೆಗಳನ್ನು ಬಿಡುತ್ತವೆ' },
+          { en: 'They guarantee higher share prices', kn: 'ಅವು ಹೆಚ್ಚಿನ ಬೆಲೆಯನ್ನು ಖಚಿತಪಡಿಸುತ್ತವೆ' },
+        ],
+        correctIndex: 0,
+        explanation: { en: 'Consolidated results prevent subsidiary losses or borrowings from staying hidden.', kn: 'ಕನ್ಸಾಲಿಡೇಟೆಡ್ ವರದಿಯಿಂದ ಅಂಗಸಂಸ್ಥೆಗಳ ಸಾಲ ಮತ್ತು ನಷ್ಟ ಮರೆಯಾಗುವುದಿಲ್ಲ.' },
+      },
+      {
+        id: 'f-q3',
+        question: { en: 'Two firms report ₹150 Cr profit over 3 years. Firm A collected ₹162 Cr OCF; Firm B collected ₹38 Cr OCF. Which shows stronger cash quality?', kn: 'ಎರಡು ಕಂಪನಿಗಳು ₹150 ಕೋಟಿ ಲಾಭ ತೋರಿಸಿವೆ. A ಯ OCF ₹162 ಕೋಟಿ, B ಯ OCF ₹38 ಕೋಟಿ. ಯಾವುದು ಉತ್ತಮ ನಗದು ಗುಣಮಟ್ಟ ತೋರಿಸುತ್ತದೆ?' },
+        options: [
+          { en: 'Firm B', kn: 'ಕಂಪನಿ B' },
+          { en: 'Firm A', kn: 'ಕಂಪನಿ A' },
+          { en: 'Both are equal', kn: 'ಎರಡೂ ಒಂದೇ' },
+          { en: 'Cannot compare cash flow', kn: 'ಹೋಲಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ' },
+        ],
+        correctIndex: 1,
+        explanation: { en: 'Firm A converted over 100% of accounting profit into actual operating cash.', kn: 'ಕಂಪನಿ A ಲೆಕ್ಕಪತ್ರದ ಲಾಭಕ್ಕಿಂತ ಹೆಚ್ಚು ನಿಜವಾದ ನಗದು ಸಂಗ್ರಹಿಸಿದೆ.' },
+      },
+    ],
+    sources: [
+      { label: { en: 'NSE India — Corporate Filings & Results', kn: 'NSE — ಕಾರ್ಪೊರೇಟ್ ಫಲಿತಾಂಶಗಳು' }, url: 'https://www.nseindia.com/companies-listing/corporate-filings-financial-results', publisher: 'NSE' },
+      { label: { en: 'BSE India — Financial Statements', kn: 'BSE — ಹಣಕಾಸು ವರದಿಗಳು' }, url: 'https://www.bseindia.com', publisher: 'BSE' },
+    ],
+  },
+  {
+    letter: 'G',
+    slug: 'goals-growth-gtt',
+    status: 'complete',
+    readMinutes: 8,
+    level: 'beginner',
+    title: {
+      en: 'Goals, Growth & GTT Orders',
+      kn: 'ಗುರಿಗಳು, ಬೆಳವಣಿಗೆ ಮತ್ತು GTT ಆದೇಶಗಳು',
+    },
+    subtitle: {
+      en: 'Matching time horizons to real life goals, balancing growth vs income, and placing calm GTT triggers.',
+      kn: 'ಜೀವನದ ಗುರಿಗಳಿಗೆ ತಕ್ಕಂತೆ ಹೂಡಿಕೆ ಅವಧಿ ಹೊಂದಿಸುವುದು, ಬೆಳವಣಿಗೆ vs ಆದಾಯ ಮತ್ತು GTT ಆದೇಶಗಳ ಶಾಂತ ಬಳಕೆ.',
+    },
+    syllabusPoints: [
+      { en: '3-bucket goal planning (short, medium, long-term)', kn: '3-ಬಕೆಟ್ ಗುರಿ ಯೋಜನೆ (ಅಲ್ಪ, ಮಧ್ಯಮ, ದೀರ್ಘಾವಧಿ)' },
+      { en: 'Growth vs IDCW / Dividend option differences', kn: 'ಬೆಳವಣಿಗೆ (Growth) vs ಲಾಭಾಂಶ (IDCW) ಆಯ್ಕೆಯ ವ್ಯತ್ಯಾಸ' },
+      { en: 'How Good Till Triggered (GTT) orders automate patience', kn: 'GTT ಆದೇಶಗಳು ತಾಳ್ಮೆಯನ್ನು ಹೇಗೆ ಸುಲಭಗೊಳಿಸುತ್ತವೆ' },
+    ],
+    concept: {
+      summary: {
+        en: 'Investing without a goal turns you into a stressed screen-watcher. Match every rupee to a timeline first, then let calm rules like SIPs and GTTs execute your plan.',
+        kn: 'ಗುರಿ ಇಲ್ಲದ ಹೂಡಿಕೆ ಆತಂಕ ಹೆಚ್ಚಿಸುತ್ತದೆ. ಮೊದಲು ಪ್ರತಿ ರೂಪಾಯಿಗೆ ಒಂದು ಅವಧಿಯನ್ನು ನಿಗದಿಪಡಿಸಿ, ನಂತರ SIP ಮತ್ತು GTT ಯಂತಹ ಶಾಂತ ನಿಯಮಗಳಿಂದ ಯೋಜನೆಯನ್ನು ಕಾರ್ಯಗತಗೊಳಿಸಿ.',
+      },
+      paragraphs: [
+        {
+          en: 'Money needed within 1–3 years (wedding, home down payment, emergency reserve) does NOT belong in volatile equity shares—a sudden 25% bear market could arrive right when you need cash. Equity shines over 7+ year goals like retirement or children’s higher education.',
+          kn: '1–3 ವರ್ಷಗಳಲ್ಲಿ ಬೇಕಾಗುವ ಹಣವನ್ನು (ಮದುವೆ, ಮನೆ ಮುಂಗಡ, ತುರ್ತು ನಿಧಿ) ಏರಿಳಿತದ ಷೇರುಗಳಲ್ಲಿ ಇಡಬಾರದು. ನಿವೃತ್ತಿ ಅಥವಾ ಮಕ್ಕಳ ಉನ್ನತ ಶಿಕ್ಷಣದಂತಹ 7+ ವರ್ಷಗಳ ಗುರಿಗಳಿಗೆ ಈಕ್ವಿಟಿ ಸೂಕ್ತ.',
+        },
+        {
+          en: 'In Indian mutual funds, the Growth option quietly reinvests profits so compounding works uninterrupted. GTT (Good Till Triggered) lets you set a future buy/sell trigger price valid up to 1 year, so you do not have to check broker apps every hour.',
+          kn: 'ಭಾರತೀಯ ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳಲ್ಲಿ Growth ಆಯ್ಕೆಯು ಲಾಭವನ್ನು ತಾನಾಗಿಯೇ ಮರು-ಹೂಡಿಕೆ ಮಾಡಿ ಚಕ್ರಬಡ್ಡಿ ಶಕ್ತಿಯನ್ನು ಕಾಪಾಡುತ್ತದೆ. GTT ಆದೇಶವು 1 ವರ್ಷದವರೆಗೆ ಸಕ್ರಿಯವಾಗಿದ್ದು ಪದೇ ಪದೇ ಆ್ಯಪ್ ನೋಡುವ ಅಗತ್ಯವನ್ನು ತಪ್ಪಿಸುತ್ತದೆ.',
+        },
+      ],
+      keyTakeaway: {
+        en: 'Separate safety money (under 3 years) from growth money (7+ years) before opening any stock chart.',
+        kn: 'ಯಾವುದೇ ಷೇರು ನಕ್ಷೆ ನೋಡುವ ಮುನ್ನ ಸುರಕ್ಷತಾ ಹಣ (3 ವರ್ಷದೊಳಗೆ) ಮತ್ತು ಬೆಳವಣಿಗೆ ಹಣವನ್ನು (7+ ವರ್ಷ) ಪ್ರತ್ಯೇಕಿಸಿ.',
+      },
+    },
+    indianMechanics: {
+      summary: {
+        en: 'Indian brokers offer GTT orders valid for up to 365 days on CNC (delivery) holdings using CDSL/NSDL authorization.',
+        kn: 'ಭಾರತೀಯ ಬ್ರೋಕರ್‌ಗಳು ಡೆಲಿವರಿ ಷೇರುಗಳ ಮೇಲೆ 365 ದಿನಗಳವರೆಗೆ ಮಾನ್ಯವಿರುವ GTT ಆದೇಶಗಳನ್ನು ನೀಡುತ್ತವೆ.',
+      },
+      points: [
+        { en: 'DDPI / TPIN for Sell GTT: When a Sell GTT triggers, CDSL TPIN or DDPI authorization is required—without it, the order may get rejected.', kn: 'ಮಾರಾಟ GTT ಗಾಗಿ TPIN/DDPI: Sell GTT ಟ್ರಿಗರ್ ಆದಾಗ CDSL TPIN ಅಥವಾ DDPI ಅನುಮತಿ ಇಲ್ಲದಿದ್ದರೆ ಆದೇಶ ತಿರಸ್ಕೃತವಾಗಬಹುದು.' },
+        { en: 'Trigger vs Limit Price: Setting a trigger price sends a Limit order only when the market hits that level—check there is enough bank balance for Buy GTTs.', kn: 'ಟ್ರಿಗರ್ vs ಲಿಮಿಟ್ ಬೆಲೆ: ಮಾರುಕಟ್ಟೆ ಟ್ರಿಗರ್ ತಲುಪಿದಾಗ ಲಿಮಿಟ್ ಆದೇಶ ರವಾನೆಯಾಗುತ್ತದೆ; Buy GTT ಗೆ ಖಾತೆಯಲ್ಲಿ ಬಾಕಿ ಹಣ ಇರಬೇಕು.' },
+        { en: 'Inflation & Goal Sizing: Always factor in ~6% Indian CPI inflation when planning 10–15 year education or retirement goals (use the SIP calculator!).', kn: 'ಹಣದುಬ್ಬರ ಲೆಕ್ಕಾಚಾರ: 10–15 ವರ್ಷಗಳ ಗುರಿಗಳಿಗೆ ~6% ಭಾರತೀಯ ಹಣದುಬ್ಬರವನ್ನು ಸೇರಿಸಿಯೇ ಲೆಕ್ಕಹಾಕಿ.' },
+      ],
+    },
+    workedExample: {
+      caption: {
+        en: 'Illustrative 3-bucket personal goal allocation framework',
+        kn: 'ವಿವರಣಾತ್ಮಕ 3-ಬಕೆಟ್ ವೈಯಕ್ತಿಕ ಗುರಿ ಹಂಚಿಕೆ ಚೌಕಟ್ಟು',
+      },
+      headers: [
+        { en: 'Goal Bucket', kn: 'ಗುರಿ ವಿಭಾಗ' },
+        { en: 'Time Horizon', kn: 'ಅವಧಿ' },
+        { en: 'Example Goal', kn: 'ಉದಾಹರಣೆ ಗುರಿ' },
+        { en: 'Typical Instruments', kn: 'ಸಾಮಾನ್ಯ ಸಾಧನಗಳು' },
+      ],
+      rows: [
+        [{ en: 'Safety / Short-Term', kn: 'ಸುರಕ್ಷತೆ / ಅಲ್ಪಾವಧಿ' }, { en: '0–3 years', kn: '0–3 ವರ್ಷ' }, { en: 'Emergency fund, tuition, car', kn: 'ತುರ್ತು ನಿಧಿ, ಶುಲ್ಕ, ಕಾರು' }, { en: 'FD, T-Bill, Liquid Fund', kn: 'FD, T-Bill, ಲಿಕ್ವಿಡ್ ನಿಧಿ' }],
+        [{ en: 'Balanced / Medium', kn: 'ಸಮತೋಲಿತ / ಮಧ್ಯಮ' }, { en: '3–7 years', kn: '3–7 ವರ್ಷ' }, { en: 'Home down payment', kn: 'ಮನೆ ಮುಂಗಡ ಪಾವತಿ' }, { en: 'Hybrid / Short-Duration Debt + Index', kn: 'ಹೈಬ್ರಿಡ್ / ಡೆಟ್ + ಇಂಡೆಕ್ಸ್' }],
+        [{ en: 'Wealth / Long-Term', kn: 'ಸಂಪತ್ತು / ದೀರ್ಘಾವಧಿ' }, { en: '7+ years', kn: '7+ ವರ್ಷ' }, { en: 'Retirement, child education', kn: 'ನಿವೃತ್ತಿ, ಮಕ್ಕಳ ಶಿಕ್ಷಣ' }, { en: 'Equity Index Funds, Quality Equity', kn: 'ಇಕ್ವಿಟಿ ಇಂಡೆಕ್ಸ್ ಫಂಡ್, ಉತ್ತಮ ಷೇರು' }],
+      ],
+      note: {
+        en: 'Educational framework only—not personalized investment advice.',
+        kn: 'ಕೇವಲ ಶೈಕ್ಷಣಿಕ ಚೌಕಟ್ಟು—ವೈಯಕ್ತಿಕ ಹೂಡಿಕೆ ಸಲಹೆಯಲ್ಲ.',
+      },
+    },
+    stepByStep: [
+      { step: 1, title: { en: 'Write down 3 concrete goals with dates', kn: 'ದಿನಾಂಕ ಸಹಿತ 3 ಸ್ಪಷ್ಟ ಗುರಿಗಳನ್ನು ಬರೆಯಿರಿ' }, detail: { en: 'Assign a rupee target and exact year needed (e.g., “₹15 Lakh in 2036”).', kn: 'ಪ್ರತಿ ಗುರಿಗೆ ಬೇಕಾದ ಮೊತ್ತ ಮತ್ತು ವರ್ಷವನ್ನು ನಿಗದಿಪಡಿಸಿ.' } },
+      { step: 2, title: { en: 'Choose Growth option for compounding goals', kn: 'ಚಕ್ರಬಡ್ಡಿ ಗುರಿಗಳಿಗೆ Growth ಆಯ್ಕೆ ಮಾಡಿ' }, detail: { en: 'Avoid IDCW payouts during wealth accumulation unless you genuinely need monthly cash.', kn: 'ಸಂಪತ್ತು ಕಟ್ಟುವ ಸಮಯದಲ್ಲಿ ನಗದು ಅಗತ್ಯವಿಲ್ಲದಿದ್ದರೆ IDCW ಬದಲು Growth ಆಯ್ಕೆ ಮಾಡಿ.' } },
+      { step: 3, title: { en: 'Automate SIPs & GTTs instead of watching screens', kn: 'ಪರದೆ ನೋಡುವ ಬದಲು SIP ಮತ್ತು GTT ಬಳಸಿ' }, detail: { en: 'Review once a quarter; adjust step-up percentages whenever your annual income rises.', kn: 'ತ್ರೈಮಾಸಿಕಕ್ಕೊಮ್ಮೆ ಪರಿಶೀಲಿಸಿ; ಆದಾಯ ಹೆಚ್ಚಾದಾಗ SIP ಸ್ಟೆಪ್-ಅಪ್ ನವೀಕರಿಸಿ.' } },
+    ],
+    commonMistakes: [
+      { mistake: { en: 'Putting next year’s home down payment into small-cap stocks', kn: 'ಮುಂದಿನ ವರ್ಷದ ಮನೆ ಮುಂಗಡವನ್ನು ಸ್ಮಾಲ್-ಕ್ಯಾಪ್ ಷೇರಿನಲ್ಲಿ ಇಡುವುದು' }, cost: { en: 'Illustrative cost: A sudden 30% market dip forces you to sell at a painful loss right before registration.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಹಠಾತ್ 30% ಕುಸಿತವಾದರೆ ನೋಂದಣಿ ಸಮಯದಲ್ಲಿ ನಷ್ಟಕ್ಕೆ ಮಾರಬೇಕಾಗುತ್ತದೆ.' }, fix: { en: 'Keep money needed inside 3 years strictly in safe fixed-income options.', kn: '3 ವರ್ಷದೊಳಗೆ ಬೇಕಾಗುವ ಹಣವನ್ನು ಸುರಕ್ಷಿತ ಸ್ಥಿರ-ಆದಾಯ ಸಾಧನಗಳಲ್ಲಿ ಇಡಿ.' } },
+      { mistake: { en: 'Forgetting that Sell GTTs do not guarantee execution on gaps', kn: 'ಗ್ಯಾಪ್-ಡೌನ್‌ನಲ್ಲಿ Sell GTT ಖಚಿತವಾಗಿ ಮಾರಾಟವಾಗುವುದಿಲ್ಲ ಎಂಬುದನ್ನು ಮರೆಯುವುದು' }, cost: { en: 'Illustrative cost: If a stock opens below your limit price, the GTT order stays unfilled as prices slide further.', kn: 'ಉದಾಹರಣೆ ವೆಚ್ಚ: ಷೇರು ನಿಮ್ಮ ಲಿಮಿಟ್ ಬೆಲೆಗಿಂತ ಕೆಳಗೆ ತೆರೆದರೆ ಆದೇಶ ಪೂರ್ಣಗೊಳ್ಳದೆ ನಷ್ಟ ಹೆಚ್ಚಬಹುದು.' }, fix: { en: 'Use reasonable trigger-to-limit buffers and review open GTTs monthly.', kn: 'ಸೂಕ್ತ ಬೆಲೆ ಅಂತರ ಇಟ್ಟುಕೊಂಡು ಪ್ರತಿ ತಿಂಗಳು GTT ಆದೇಶಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.' } },
+    ],
+    riskFirst: {
+      headline: { en: 'GTT orders help patience, but never eliminate overnight market gap risk.', kn: 'GTT ತಾಳ್ಮೆಗೆ ಸಹಾಯ ಮಾಡುತ್ತದೆ, ಆದರೆ ರಾತ್ರಿ-ಬೆಳಗಿನ ಗ್ಯಾಪ್ ಅಪಾಯವನ್ನು ತೆಗೆದುಹಾಕುವುದಿಲ್ಲ.' },
+      warnings: [
+        { en: 'Buy GTT triggers can execute while you are busy—keep cash available or cancel old triggers.', kn: 'ನೀವು ಕಾರ್ಯನಿರತರಾಗಿರುವಾಗ GTT ಟ್ರಿಗರ್ ಆಗಬಹುದು—ಹಳೇ ಆದೇಶಗಳನ್ನು ರದ್ದುಪಡಿಸಿ.' },
+        { en: 'Corporate actions (splits, bonuses, large dividends) automatically cancel active GTTs on most Indian brokers.', kn: 'ಬೋನಸ್ ಅಥವಾ ಸ್ಪ್ಲಿಟ್ ಸಮಯದಲ್ಲಿ ಹಲವು ಬ್ರೋಕರ್‌ಗಳು ಸಕ್ರಿಯ GTT ಆದೇಶಗಳನ್ನು ರದ್ದುಗೊಳಿಸುತ್ತವೆ.' },
+      ],
+    },
+    checklist: [
+      { en: 'My emergency fund (6 months expenses) is outside equity markets.', kn: 'ನನ್ನ ತುರ್ತು ನಿಧಿ (6 ತಿಂಗಳ ವೆಚ್ಚ) ಷೇರು ಮಾರುಕಟ್ಟೆಯಿಂದ ಹೊರಗಿದೆ.' },
+      { en: 'Every long-term goal has an inflation-adjusted target amount.', kn: 'ಪ್ರತಿ ದೀರ್ಘಕಾಲೀನ ಗುರಿಗೆ ಹಣದುಬ್ಬರ ಹೊಂದಾಣಿಕೆಯ ಮೊತ್ತ ನಿಗದಿಯಾಗಿದೆ.' },
+      { en: 'I understand how Growth differs from IDCW in mutual funds.', kn: 'ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ನಲ್ಲಿ Growth ಮತ್ತು IDCW ವ್ಯತ್ಯಾಸ ತಿಳಿದಿದೆ.' },
+    ],
+    glossaryTermIds: ['zone-allocation', 'gtt', 'gdp', 'growth-option'],
+    quiz: [
+      {
+        id: 'g-q1',
+        question: { en: 'You need ₹5,00,000 for a wedding in 14 months. Where does that money generally belong?', kn: '14 ತಿಂಗಳಲ್ಲಿ ಮದುವೆಗೆ ₹5,00,000 ಬೇಕಿದೆ. ಆ ಹಣವನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಎಲ್ಲಿ ಇಡಬೇಕು?' },
+        options: [
+          { en: 'Safe fixed deposits, T-Bills, or liquid funds', kn: 'ಸುರಕ್ಷಿತ FD, T-Bill ಅಥವಾ ಲಿಕ್ವಿಡ್ ನಿಧಿಗಳಲ್ಲಿ' },
+          { en: 'Weekly index options', kn: 'ವಾರದ ಇಂಡೆಕ್ಸ್ ಆಪ್ಷನ್‌ಗಳಲ್ಲಿ' },
+          { en: 'Small-cap penny stocks', kn: 'ಸ್ಮಾಲ್-ಕ್ಯಾಪ್ ಪೆನ್ನಿ ಷೇರುಗಳಲ್ಲಿ' },
+          { en: 'Leveraged intraday margin', kn: 'ಇಂಟ್ರಾಡೇ ಮಾರ್ಜಿನ್‌ನಲ್ಲಿ' },
+        ],
+        correctIndex: 0,
+        explanation: { en: 'Short-term goals under 3 years should prioritize capital safety over volatile returns.', kn: '3 ವರ್ಷದೊಳಗಿನ ಗುರಿಗಳಿಗೆ ಲಾಭಕ್ಕಿಂತ ಬಂಡವಾಳದ ಸುರಕ್ಷತೆಯೇ ಮುಖ್ಯ.' },
+      },
+      {
+        id: 'g-q2',
+        question: { en: 'How long can a GTT (Good Till Triggered) order typically stay active on Indian brokers?', kn: 'ಭಾರತೀಯ ಬ್ರೋಕರ್‌ಗಳಲ್ಲಿ GTT ಆದೇಶ ಸಾಮಾನ್ಯವಾಗಿ ಎಷ್ಟು ಕಾಲ ಸಕ್ರಿಯವಾಗಿರುತ್ತದೆ?' },
+        options: [
+          { en: '15 minutes', kn: '15 ನಿಮಿಷಗಳು' },
+          { en: '1 trading day', kn: '1 ದಿನ' },
+          { en: 'Up to 1 year (365 days)', kn: '1 ವರ್ಷದವರೆಗೆ (365 ದಿನಗಳು)' },
+          { en: 'Forever with no corporate-action resets', kn: 'ಯಾವಾಗಲೂ ರದ್ದಾಗದೆ ಇರುತ್ತದೆ' },
+        ],
+        correctIndex: 2,
+        explanation: { en: 'GTT orders remain valid up to 1 year unless triggered, cancelled, or cleared by a corporate action.', kn: 'GTT ಆದೇಶಗಳು 1 ವರ್ಷದವರೆಗೆ ಸಕ್ರಿಯವಾಗಿರುತ್ತವೆ (ಕಾರ್ಪೊರೇಟ್ ಕ್ರಮಗಳಿಲ್ಲದಿದ್ದರೆ).' },
+      },
+      {
+        id: 'g-q3',
+        question: { en: 'Which mutual fund option is typically preferred for long-term wealth compounding?', kn: 'ದೀರ್ಘಕಾಲೀನ ಸಂಪತ್ತು ವೃದ್ಧಿಗೆ ಸಾಮಾನ್ಯವಾಗಿ ಯಾವ ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ಆಯ್ಕೆ ಸೂಕ್ತ?' },
+        options: [
+          { en: 'Growth option (profits stay reinvested)', kn: 'Growth ಆಯ್ಕೆ (ಲಾಭ ಮರು-ಹೂಡಿಕೆಯಾಗುತ್ತದೆ)' },
+          { en: 'Frequent cash payout option (IDCW)', kn: 'IDCW ನಗದು ಪಾವತಿ ಆಯ್ಕೆ' },
+          { en: 'Skipping nomination', kn: 'ನಾಮಿನಿ ಸೇರಿಸದಿರುವುದು' },
+          { en: 'Checking NAV 10 times a day', kn: 'ದಿನಕ್ಕೆ 10 ಬಾರಿ NAV ನೋಡುವುದು' },
+        ],
+        correctIndex: 0,
+        explanation: { en: 'Growth keeps earnings invested continuously for uninterrupted compounding.', kn: 'Growth ಆಯ್ಕೆಯು ಚಕ್ರಬಡ್ಡಿ ನಿರಂತರವಾಗಿ ಬೆಳೆಯಲು ನೆರವಾಗುತ್ತದೆ.' },
+      },
+    ],
+    sources: [
+      { label: { en: 'SEBI Investor Education — Goal Planning', kn: 'SEBI ಹೂಡಿಕೆದಾರರ ಶಿಕ್ಷಣ — ಗುರಿ ಯೋಜನೆ' }, url: 'https://investor.sebi.gov.in', publisher: 'SEBI' },
+      { label: { en: 'CDSL India — TPIN & Demat Authorizations', kn: 'CDSL — TPIN ಮತ್ತು ಡಿಮ್ಯಾಟ್ ಮಾಹಿತಿ' }, url: 'https://www.cdslindia.com', publisher: 'CDSL' },
+    ],
+  },
 ];
