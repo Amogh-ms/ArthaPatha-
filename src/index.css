@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", "Noto Sans Kannada", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", system-ui, -apple-system, sans-serif;
+  --font-kannada: "Noto Sans Kannada", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-canvas: #F8F9FA;
+  --color-surface: #FFFFFF;
+  --color-ink: #0F172A;
+  --color-ink-muted: #475569;
+  --color-hairline: #E2E8F0;
+  --color-accent: #0F5132;
+  --color-accent-hover: #0B3E26;
+  --color-chart-blue: #1E40AF;
+  --color-risk-amber: #B45309;
+  --color-loss-red: #991B1B;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #F8F9FA;
+    color: #0F172A;
+  }
+
+  /* Strict bilingual Kannada typography rule: Noto Sans Kannada, 1.8 line-height, never truncate with ellipsis */
+  [lang="kn"] {
+    font-family: var(--font-kannada);
+    line-height: 1.8;
+    letter-spacing: 0.005em;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+  }
+
+  h1, h2, h3, h4 {
+    text-wrap: balance;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Subtle accessible focus ring */
+  :focus-visible {
+    outline: 2px solid #0F5132;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

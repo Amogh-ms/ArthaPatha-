@@ -1,0 +1,6 @@
+{
+  "name": "ArthaPatha — Indian Share Market A–Z",
+  "description": "Bilingual English and Kannada beginner's guide to the Indian share market featuring a 26-module A–Z syllabus, 10-block lessons, 150-term glossary, 6 calculators, quizzes, and a paper-trading simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
